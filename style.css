@@ -1085,7 +1085,7 @@ footer p {
 
 }
 /* =========================================
-   PROFILE LOADING ANIMATION
+   PREMIUM PROFILE CIRCLE LOADER
 ========================================= */
 
 #preloader {
@@ -1105,49 +1105,92 @@ footer p {
     visibility: hidden;
 }
 
+/* PROFILE CIRCLE */
+
 .loader-profile {
-    width: 125px;
-    height: 125px;
+    width: 160px;
+    height: 160px;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
+    animation: circlePulse 1.5s ease-in-out infinite;
 }
 
+/* PROFILE PHOTO */
+
 .loader-profile img {
-    width: 105px;
-    height: 105px;
+    width: 138px;
+    height: 138px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid #d5d8df;
+    border: 3px solid #e8e9ec;
+    box-shadow: 0 0 20px rgba(220, 225, 235, 0.4);
 }
+
+/* COMPLETE CIRCULAR RING */
 
 .loader-ring {
     position: absolute;
     inset: 0;
-    border: 3px solid transparent;
-    border-top: 3px solid #ffffff;
-    border-right: 3px solid #9299a6;
     border-radius: 50%;
-    animation: profileSpin 0.9s linear infinite;
+    border: 4px solid rgba(220, 225, 235, 0.25);
+    border-top-color: #ffffff;
+    border-right-color: #d5d8df;
+    animation: profileSpin 1.2s linear infinite,
+               ringBlink 1.5s ease-in-out infinite;
 }
 
+/* ROTATION */
+
 @keyframes profileSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
     to {
         transform: rotate(360deg);
     }
 }
 
+/* BLINK / GLOW EFFECT */
+
+@keyframes ringBlink {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(255,255,255,0.2);
+        opacity: 0.7;
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(255,255,255,0.8);
+        opacity: 1;
+    }
+}
+
+/* PROFILE PULSE */
+
+@keyframes circlePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+/* LOADER TEXT */
+
 #preloader h2 {
-    margin-top: 25px;
+    margin-top: 28px;
     color: #e8e9ec;
     letter-spacing: 5px;
-    font-size: 22px;
+    font-size: 23px;
 }
 
 #preloader p {
     margin-top: 10px;
     color: #9299a6;
     letter-spacing: 2px;
-    font-size: 12px;
+    font-size: 13px;
 }
