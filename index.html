@@ -1,397 +1,1757 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Dilshad K - Aspiring Cloud and DevOps Engineer. Explore my AWS, Terraform, Docker, Jenkins, Ansible and monitoring projects.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dilshad K - Aspiring Cloud and DevOps Engineer. Explore AWS, Docker, Jenkins, Terraform, Ansible and monitoring projects.">
+<meta name="theme-color" content="#0b0c0e">
 <title>Dilshad K | Cloud & DevOps Engineer</title>
-<link rel="stylesheet" href="style.css">
+<!-- CUSTOM FAVICON -->
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0c0e'/%3E%3Ctext x='50' y='65' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EDK%3C/text%3E%3C/svg%3E">
+<!-- TECHNOLOGY ICONS -->
+<link rel="preconnect" href="https://cdn.simpleicons.org">
 <style>
-    html,
-    body {
-        background-color: #0b0c0e !important;
-        color: #e8e9ec !important;
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+body {
+    min-height: 100vh;
+    background: #0b0c0e;
+    color: #e8e9ec;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+button {
+    font-family: inherit;
+}
+::selection {
+    background: #d5d8df;
+    color: #08090b;
+}
+section, header, footer {
+    position: relative;
+    z-index: 1;
+}
+section {
+    padding: 105px 8%;
+    background: rgba(11,12,14,0.58);
+}
+.section-title {
+    font-size: 42px;
+    margin-bottom: 55px;
+    color: #f1f2f5;
+    letter-spacing: -1px;
+}
+.section-title::after {
+    content: "";
+    display: block;
+    width: 110px;
+    height: 3px;
+    margin-top: 18px;
+    border-radius: 5px;
+    background: linear-gradient(90deg,#fff,#555a63);
+}
+/* =========================================
+   2. PARTICLE BACKGROUND
+========================================= */
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+/* =========================================
+   3. PROFILE LOADER
+========================================= */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: #0b0c0e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity .6s ease, visibility .6s ease;
+}
+#preloader.hide-loader {
+    opacity: 0;
+    visibility: hidden;
+}
+.loader-profile {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: circlePulse 1.5s ease-in-out infinite;
+}
+.loader-profile img {
+    width: 138px;
+    height: 138px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #e8e9ec;
+    box-shadow: 0 0 25px rgba(220,225,235,.4);
+}
+.loader-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4px solid rgba(220,225,235,.25);
+    border-top-color: white;
+    border-right-color: #d5d8df;
+    animation: profileSpin 1.2s linear infinite;
+}
+@keyframes profileSpin {
+    to { transform: rotate(360deg); }
+}
+@keyframes circlePulse {
+    50% { transform: scale(1.06); }
+}
+#preloader h2 {
+    margin-top: 28px;
+    color: #e8e9ec;
+    letter-spacing: 5px;
+    font-size: 23px;
+}
+#preloader p {
+    margin-top: 10px;
+    color: #9299a6;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+/* =========================================
+   4. NAVIGATION
+========================================= */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(11,12,14,.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.navbar {
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #f0f1f4;
+}
+.logo:hover {
+    text-shadow: 0 0 18px white;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+.nav-links a {
+    font-size: 12px;
+    color: #aeb1b8;
+    letter-spacing: .5px;
+    transition: .3s;
+}
+.nav-links a:hover {
+    color: white;
+}
+.menu-toggle {
+    display: none;
+    width: 43px;
+    height: 43px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 9px;
+    cursor: pointer;
+    padding: 9px;
+}
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    background: white;
+    transition: .3s;
+}
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+/* =========================================
+   5. HERO SECTION
+========================================= */
+.hero {
+    min-height: 95vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 90px 8%;
+    background:
+        radial-gradient(circle at 50% 35%,
+        rgba(100,105,115,.12),transparent 45%);
+}
+.hero-content {
+    max-width: 950px;
+}
+.profile-img {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #bfc2c9;
+    padding: 5px;
+    background: #111316;
+    margin-bottom: 35px;
+    box-shadow: 0 0 20px rgba(255,255,255,.3),
+                0 0 55px rgba(180,185,195,.2);
+    animation: profileGlow 3s ease-in-out infinite alternate;
+}
+@keyframes profileGlow {
+    to {
+        box-shadow: 0 0 25px rgba(255,255,255,.6),
+                    0 0 65px rgba(180,185,195,.3);
     }
-    body {
-        min-height: 100vh;
+}
+.welcome-text {
+    font-size: 15px;
+    color: #c0c3ca;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+.hero h1 {
+    font-size: clamp(42px,7vw,78px);
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #f4f5f7;
+}
+.hero h1 span {
+    background: linear-gradient(90deg,#fff,#9299a8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.hero h2 {
+    font-size: 27px;
+    color: #d0d2d8;
+    min-height: 40px;
+    margin-bottom: 25px;
+}
+#typing {
+    color: white;
+    border-right: 3px solid #d9dce2;
+    padding-right: 5px;
+}
+.hero-description {
+    max-width: 800px;
+    margin: 0 auto 35px;
+    color: #999da6;
+    font-size: 17px;
+    line-height: 1.9;
+}
+/* =========================================
+   6. BUTTONS
+========================================= */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    border: 1px solid #d2d5dc;
+    border-radius: 5px;
+    background: linear-gradient(135deg,#f0f1f4,#aeb2bc);
+    color: #101114;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .35s;
+}
+.btn:hover {
+    background: transparent;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(255,255,255,.15);
+}
+.secondary-btn {
+    background: transparent;
+    color: #e2e4e9;
+}
+/* =========================================
+   7. ABOUT
+========================================= */
+#about {
+    background: rgba(15,16,19,.55);
+}
+.about-content {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px;
+    background: rgba(25,27,31,.8);
+    border: 1px solid rgba(220,223,230,.13);
+    border-radius: 20px;
+    line-height: 2;
+    color: #aeb1b9;
+    font-size: 17px;
+    transition: .4s;
+}
+.about-content p {
+    margin-bottom: 15px;
+}
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+.about-content:hover {
+    border-color: rgba(230,233,240,.4);
+    transform: translateY(-5px);
+}
+/* =========================================
+   8. TECHNICAL SKILLS
+========================================= */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 23px;
+    max-width: 1150px;
+    margin: auto;
+}
+.skill-card {
+    padding: 28px;
+    background: rgba(26,28,32,.8);
+    border: 1px solid rgba(220,223,230,.13);
+    border-radius: 17px;
+    transition: .35s;
+}
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: #bfc3cc;
+    box-shadow: 0 10px 35px rgba(255,255,255,.07);
+}
+.skill-card h3 {
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+.skill-card p {
+    color: #999da6;
+    font-size: 14px;
+    line-height: 1.8;
+}
+/* =========================================
+   9. TECHNOLOGY LOGO SHOWCASE
+========================================= */
+#technology {
+    background: rgba(15,16,19,.65);
+}
+.tech-intro {
+    color: #a5a8b0;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: -25px;
+    margin-bottom: 40px;
+}
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+.tech-card {
+    min-height: 145px;
+    padding: 22px 12px;
+    background: rgba(30,32,37,.8);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: .35s;
+}
+.tech-card:hover {
+    transform: translateY(-8px);
+    border-color: #d5d8df;
+    box-shadow: 0 0 25px rgba(255,255,255,.12);
+}
+.tech-card img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+.tech-card h3 {
+    font-size: 14px;
+    color: #dfe1e6;
+}
+/* =========================================
+   10. PROJECT SHOWCASE
+========================================= */
+#projects {
+    background: rgba(15,16,19,.55);
+}
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: auto;
+    align-items: stretch;
+}
+.project-card {
+    position: relative;
+    padding: 30px;
+    background: linear-gradient(145deg,
+        rgba(37,40,47,.95),
+        rgba(17,19,23,.98));
+    border: 1px solid rgba(220,223,230,.15);
+    border-radius: 20px;
+    transition: .4s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.project-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg,#fff,#777f90);
+    transition: .4s;
+}
+.project-card:hover::before {
+    width: 100%;
+}
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(230,233,240,.5);
+    box-shadow: 0 15px 40px rgba(0,0,0,.4),
+                0 0 25px rgba(200,210,230,.1);
+}
+.project-number {
+    color: #8e96a5;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+.project-card h3 {
+    font-size: 22px;
+    color: #f0f1f4;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+.project-card p {
+    color: #a2a6af;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+.project-tags span {
+    padding: 7px 10px;
+    background: rgba(190,200,220,.07);
+    border: 1px solid rgba(210,215,225,.2);
+    border-radius: 6px;
+    color: #d5d9e2;
+    font-size: 11px;
+}
+/* =========================================
+   11. PROJECT ARCHITECTURE DIAGRAMS
+========================================= */
+.architecture {
+    margin: 5px 0 22px;
+    padding: 18px;
+    background: rgba(8,10,13,.75);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+}
+.architecture h4 {
+    color: #cbd0da;
+    font-size: 13px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+.arch-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.arch-node {
+    min-width: 90px;
+    padding: 12px 9px;
+    text-align: center;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(200,210,225,.25);
+    border-radius: 8px;
+    color: #e0e3e9;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.arch-node small {
+    display: block;
+    color: #999eaa;
+    margin-top: 4px;
+}
+.arch-arrow {
+    color: #aebbd0;
+    font-size: 19px;
+}
+/* =========================================
+   12. PROJECT SCREENSHOTS
+========================================= */
+.project-gallery {
+    margin: 5px 0 22px;
+}
+.project-gallery h4 {
+    color: #cbd0da;
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+.screenshot-placeholder {
+    min-height: 115px;
+    padding: 15px;
+    background: rgba(255,255,255,.035);
+    border: 1px dashed rgba(220,225,235,.3);
+    border-radius: 9px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #9299a6;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.screenshot-placeholder img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+.project-btn {
+    display: inline-block;
+    width: fit-content;
+    margin-top: auto;
+    padding: 12px 23px;
+    border: 1px solid #c9ccd3;
+    border-radius: 6px;
+    color: #e4e6eb;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+.project-btn:hover {
+    background: #e4e6eb;
+    color: #101114;
+    transform: translateY(-4px);
+}
+/* =========================================
+   13. PROFESSIONAL SKILLS
+========================================= */
+.professional-intro,
+.workflow-intro {
+    color: #a5a8b0;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: -20px auto 40px;
+}
+.professional-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 23px;
+}
+.professional-card {
+    padding: 28px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 17px;
+    transition: .3s;
+}
+.professional-card:hover {
+    transform: translateY(-8px);
+    border-color: #c4c8d0;
+    box-shadow: 0 0 25px rgba(220,225,235,.12);
+}
+.professional-icon {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #858b98;
+    margin-bottom: 20px;
+}
+.professional-card h3 {
+    color: #e8e9ec;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+.professional-card p {
+    color: #a5a8b0;
+    line-height: 1.7;
+    font-size: 14px;
+}
+/* =========================================
+   14. DEVOPS WORKFLOW
+========================================= */
+.workflow-container {
+    max-width: 850px;
+    margin: auto;
+}
+.workflow-card {
+    padding: 28px;
+    margin-bottom: 22px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 17px;
+    transition: .3s;
+}
+.workflow-card:hover {
+    transform: translateY(-5px);
+    border-color: #d1d5dc;
+    box-shadow: 0 0 25px rgba(220,225,235,.12);
+}
+.workflow-number {
+    display: inline-block;
+    color: #9299a6;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 14px;
+}
+.workflow-card h3 {
+    color: #e8e9ec;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.workflow-card p {
+    color: #a5a8b0;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+.workflow-tool {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    color: #d5d8df;
+    font-size: 12px;
+}
+/* =========================================
+   15. EDUCATION
+========================================= */
+.education-container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 23px;
+    max-width: 1100px;
+    margin: auto;
+}
+.education-card {
+    padding: 30px;
+    background: rgba(26,28,32,.8);
+    border: 1px solid rgba(220,223,230,.13);
+    border-radius: 17px;
+    transition: .35s;
+}
+.education-card:hover {
+    transform: translateY(-7px);
+    border-color: #c9ccd3;
+    box-shadow: 0 10px 30px rgba(255,255,255,.06);
+}
+.education-card h3 {
+    color: #e8e9ed;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+.education-card p {
+    color: #a5a9b1;
+    font-size: 14px;
+    line-height: 1.9;
+}
+/* =========================================
+   16. CONTACT
+========================================= */
+.contact-description {
+    color: #a5a9b1;
+    margin: -20px auto 35px;
+    line-height: 1.9;
+    max-width: 800px;
+}
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+    max-width: 1000px;
+    margin: auto;
+}
+.contact-card {
+    padding: 28px;
+    background: rgba(26,28,32,.8);
+    border: 1px solid rgba(220,223,230,.13);
+    border-radius: 17px;
+    transition: .35s;
+}
+.contact-card:hover {
+    transform: translateY(-7px);
+    border-color: #c9ccd3;
+    box-shadow: 0 10px 30px rgba(255,255,255,.06);
+}
+.contact-card h3 {
+    color: #e5e7ec;
+    margin-bottom: 12px;
+}
+.contact-card a {
+    color: #a5a9b1;
+    font-size: 14px;
+    word-break: break-word;
+}
+.contact-card a:hover {
+    color: white;
+}
+/* =========================================
+   17. FOOTER
+========================================= */
+footer {
+    padding: 30px 8%;
+    text-align: center;
+    background: rgba(7,8,10,.96);
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+footer p {
+    color: #92969f;
+    font-size: 13px;
+}
+/* =========================================
+   18. BACK TO TOP
+========================================= */
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    background: linear-gradient(135deg,#f1f2f5,#aeb2bc);
+    color: #101114;
+    font-size: 25px;
+    z-index: 99;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: .35s;
+    box-shadow: 0 0 25px rgba(255,255,255,.13);
+}
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.back-to-top:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 35px rgba(255,255,255,.3);
+}
+/* =========================================
+   19. SCROLL REVEAL
+========================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.reveal-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* =========================================
+   20. RESPONSIVE DESIGN
+========================================= */
+@media(max-width:1050px) {
+    .navbar {
+        padding: 0 5%;
     }
+    .nav-links {
+        gap: 13px;
+    }
+    .nav-links a {
+        font-size: 11px;
+    }
+    section {
+        padding: 85px 6%;
+    }
+}
+@media(max-width:850px) {
+    .menu-toggle {
+        display: block;
+    }
+    .navbar {
+        min-height: 75px;
+        flex-direction: row;
+        position: relative;
+    }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 5px);
+        right: 5%;
+        width: min(300px,90vw);
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(11,12,14,.98);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255,255,255,.15);
+        border-radius: 14px;
+        box-shadow: 0 15px 35px rgba(0,0,0,.5);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .nav-links li {
+        width: 100%;
+    }
+    .nav-links a {
+        display: block;
+        padding: 13px 15px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+    .nav-links a:hover {
+        background: rgba(255,255,255,.08);
+    }
+    .skills-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .tech-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+}
+@media(max-width:600px) {
+    section {
+        padding: 70px 6%;
+    }
+    .hero {
+        min-height: 90vh;
+        padding: 60px 6%;
+    }
+    .profile-img {
+        width: 220px;
+        height: 220px;
+    }
+    .hero h1 {
+        font-size: 42px;
+    }
+    .hero h2 {
+        font-size: 20px;
+    }
+    .hero-description {
+        font-size: 15px;
+    }
+    .welcome-text {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 40px;
+    }
+    .skills-container,
+    .education-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    .tech-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 14px;
+    }
+    .tech-card {
+        min-height: 125px;
+    }
+    .about-content {
+        padding: 25px;
+        font-size: 15px;
+    }
+    .project-card {
+        padding: 23px;
+    }
+    .arch-node {
+        min-width: 75px;
+        font-size: 10px;
+    }
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .hero-buttons {
+        gap: 10px;
+    }
+    .btn {
+        padding: 12px 17px;
+        font-size: 11px;
+    }
+}
+@media(max-width:370px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+    .profile-img {
+        width: 190px;
+        height: 190px;
+    }
+    .section-title {
+        font-size: 28px;
+    }
+    .tech-grid {
+        gap: 10px;
+    }
+}
+/* =========================================
+   21. REDUCED MOTION
+========================================= */
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
 </style>
 </head>
 <body>
-<!-- PROFILE LOADING ANIMATION -->
+<!-- PROFILE LOADER -->
 <div id="preloader">
-    <div class="loader-profile">
-        <img src="assets/profile.jpg.jpeg" alt="Dilshad Profile">
-        <div class="loader-ring"></div>
-    </div>
-    <h2>DILSHAD.K</h2>
-    <p>Cloud & DevOps Engineer</p>
+<div class="loader-profile">
+    <img src="assets/profile.jpg.jpeg" alt="Dilshad Profile">
+    <div class="loader-ring"></div>
+</div>
+<h2>DILSHAD.K</h2>
+<p>Cloud & DevOps Engineer</p>
 </div>
 <!-- PARTICLE BACKGROUND -->
-<canvas id="particles"></canvas>
 <!-- NAVIGATION -->
 <header>
-    <nav class="navbar">
-        <a href="#home" class="logo">DILSHAD.K</a>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#professional-skills">Professional Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#workflow">DevOps Workflow</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<nav class="navbar">
+<a href="#home" class="logo">DILSHAD.K</a>
+<button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+<ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#technology">Technologies</a></li>
+    <li><a href="#professional-skills">Professional Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
 </header>
 <!-- HERO SECTION -->
 <section id="home" class="hero">
-    <div class="hero-content">
-        <div class="profile-container">
-            <img src="assets/profile.jpg.jpeg"
-                 alt="Dilshad Profile Photo"
-                 class="profile-img">
-        </div>
-        <p class="welcome-text">WELCOME TO MY PORTFOLIO</p>
-        <h1>Hi, I'm <span>DILSHAD.K</span></h1>
-        <h2>
-            Aspiring <span id="typing"></span>
-        </h2>
-        <p class="hero-description">
-            Passionate about Cloud Computing, DevOps, Automation
-            and building scalable infrastructure using AWS and
-            modern DevOps tools.
-        </p>
-        <div class="hero-buttons">
-            <a href="#projects" class="btn">
-                Explore Projects →
-            </a>
-            <a href="#contact" class="btn secondary-btn">
-                Contact Me
-            </a>
-            <a href="assets/Dilshad_K_Resume.pdf"
-               class="btn"
-               target="_blank"
-               rel="noopener noreferrer">
-                Download Resume ↓
-            </a>
-        </div>
-    </div>
+<div class="hero-content">
+<img src="assets/profile.jpg.jpeg"
+     alt="Dilshad Profile Photo"
+     class="profile-img">
+<p class="welcome-text">WELCOME TO MY PORTFOLIO</p>
+<h1>Hi, I'm <span>DILSHAD.K</span></h1>
+<h2>Aspiring <span id="typing"></span></h2>
+<p class="hero-description">
+    Passionate about Cloud Computing, DevOps, Automation
+    and building scalable infrastructure using AWS and
+    modern DevOps tools.
+</p>
+<div class="hero-buttons">
+    <a href="#projects" class="btn">Explore Projects →</a>
+    <a href="#contact" class="btn secondary-btn">Contact Me</a>
+    <a href="assets/Dilshad_K_Resume.pdf"
+       class="btn"
+       target="_blank"
+       rel="noopener noreferrer">
+        Download Resume ↓
+    </a>
+</div>
+</div>
 </section>
 <!-- ABOUT SECTION -->
-<section id="about" class="section">
-    <h2 class="section-title">About Me</h2>
-    <div class="about-content reveal">
-        <p>
-            I am Dilshad K, an aspiring Cloud and DevOps Engineer
-            from Coimbatore, passionate about cloud infrastructure,
-            automation and continuous integration and deployment.
-        </p>
-        <p>
-            I have hands-on experience working with AWS, Linux,
-            Docker, Jenkins, Terraform and Ansible through practical
-            projects and labs.
-        </p>
-        <p>
-            My goal is to build reliable, scalable and automated
-            cloud solutions while continuously improving my
-            technical skills.
-        </p>
-    </div>
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<div class="about-content reveal">
+<p>
+    I am Dilshad K, an aspiring Cloud and DevOps Engineer
+    from Coimbatore, passionate about cloud infrastructure,
+    automation and continuous integration and deployment.
+</p>
+<p>
+    I have hands-on experience working with AWS, Linux,
+    Docker, Jenkins, Terraform and Ansible through practical
+    projects and labs.
+</p>
+<p>
+    My goal is to build reliable, scalable and automated
+    cloud solutions while continuously improving my
+    technical skills.
+</p>
+</div>
 </section>
-<!-- TECHNICAL SKILLS SECTION -->
-<section id="skills" class="section">
-    <h2 class="section-title">Technical Skills</h2>
-    <div class="skills-container">
-        <div class="skill-card reveal">
-            <h3>AWS Cloud</h3>
-            <p>EC2, VPC, S3, IAM, ELB, Auto Scaling</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Linux</h3>
-            <p>Linux commands and server administration</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Git & GitHub</h3>
-            <p>Version control, repositories and collaboration</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Docker</h3>
-            <p>Containerization, images and containers</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Jenkins</h3>
-            <p>CI/CD pipeline automation</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Terraform</h3>
-            <p>Infrastructure as Code (IaC)</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Ansible</h3>
-            <p>Configuration management and automation</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Prometheus</h3>
-            <p>Monitoring and metrics collection</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Grafana</h3>
-            <p>Monitoring dashboards and visualization</p>
-        </div>
-        <div class="skill-card reveal">
-            <h3>Kubernetes</h3>
-            <p>Container orchestration - Learning</p>
-        </div>
-    </div>
+<!-- TECHNICAL SKILLS -->
+<section id="skills">
+<h2 class="section-title">Technical Skills</h2>
+<div class="skills-container">
+<div class="skill-card reveal">
+    <h3>AWS Cloud</h3>
+    <p>EC2, VPC, S3, IAM, ELB, Auto Scaling</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Linux</h3>
+    <p>Linux commands and server administration</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Git & GitHub</h3>
+    <p>Version control, repositories and collaboration</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Docker</h3>
+    <p>Containerization, images and containers</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Jenkins</h3>
+    <p>CI/CD pipeline automation</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Terraform</h3>
+    <p>Infrastructure as Code (IaC)</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Ansible</h3>
+    <p>Configuration management and automation</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Prometheus</h3>
+    <p>Monitoring and metrics collection</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Grafana</h3>
+    <p>Monitoring dashboards and visualization</p>
+</div>
+<div class="skill-card reveal">
+    <h3>Kubernetes</h3>
+    <p>Container orchestration - Learning</p>
+</div>
+</div>
 </section>
-<!-- PROFESSIONAL SKILLS SECTION -->
-<section id="professional-skills" class="section">
-    <h2 class="section-title">Professional Skills</h2>
-    <p class="professional-intro">
-        Skills that help me collaborate, solve problems and grow
-        as a Cloud and DevOps Engineer.
+<!-- TECHNOLOGY LOGOS -->
+<section id="technology">
+<h2 class="section-title">Technologies I Work With</h2>
+<p class="tech-intro">
+    Tools and technologies I have explored through hands-on learning and projects.
+</p>
+<div class="tech-grid">
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/amazonaws/FFFFFF"
+         alt="AWS logo">
+    <h3>AWS</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/docker/2496ED"
+         alt="Docker logo">
+    <h3>Docker</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/kubernetes/326CE5"
+         alt="Kubernetes logo">
+    <h3>Kubernetes</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/jenkins/D24939"
+         alt="Jenkins logo">
+    <h3>Jenkins</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/terraform/844FBA"
+         alt="Terraform logo">
+    <h3>Terraform</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/ansible/EE0000"
+         alt="Ansible logo">
+    <h3>Ansible</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/linux/FFFFFF"
+         alt="Linux logo">
+    <h3>Linux</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/github/FFFFFF"
+         alt="GitHub logo">
+    <h3>GitHub</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/prometheus/E6522C"
+         alt="Prometheus logo">
+    <h3>Prometheus</h3>
+</div>
+<div class="tech-card reveal">
+    <img src="https://cdn.simpleicons.org/grafana/F46800"
+         alt="Grafana logo">
+    <h3>Grafana</h3>
+</div>
+</div>
+</section>
+<!-- PROFESSIONAL SKILLS -->
+<section id="professional-skills">
+<h2 class="section-title">Professional Skills</h2>
+<p class="professional-intro">
+    Skills that help me collaborate, solve problems and grow
+    as a Cloud and DevOps Engineer.
+</p>
+<div class="professional-container">
+<div class="professional-card reveal">
+    <div class="professional-icon">01</div>
+    <h3>Problem Solving</h3>
+    <p>Analyzing technical issues and finding effective solutions.</p>
+</div>
+<div class="professional-card reveal">
+    <div class="professional-icon">02</div>
+    <h3>Communication</h3>
+    <p>Sharing technical ideas and communicating clearly with teams.</p>
+</div>
+<div class="professional-card reveal">
+    <div class="professional-icon">03</div>
+    <h3>Teamwork</h3>
+    <p>Collaborating with others to achieve common goals.</p>
+</div>
+<div class="professional-card reveal">
+    <div class="professional-icon">04</div>
+    <h3>Time Management</h3>
+    <p>Prioritizing tasks and completing work efficiently.</p>
+</div>
+<div class="professional-card reveal">
+    <div class="professional-icon">05</div>
+    <h3>Adaptability</h3>
+    <p>Learning new technologies and adapting to changing environments.</p>
+</div>
+</div>
+</section>
+<!-- PROJECTS -->
+<section id="projects">
+<h2 class="section-title">My Projects</h2>
+<div class="projects-container">
+<!-- PROJECT 1 -->
+<article class="project-card reveal">
+    <span class="project-number">PROJECT 01</span>
+    <h3>End-to-End CI/CD Pipeline</h3>
+    <p>
+        Developed an end-to-end CI/CD project using AWS,
+        Docker, Terraform and Jenkins. Implemented cloud
+        infrastructure with EC2, VPC, Auto Scaling
+        and Load Balancer.
     </p>
-    <div class="professional-container">
-        <div class="professional-card reveal">
-            <div class="professional-icon">01</div>
-            <h3>Problem Solving</h3>
-            <p>
-                Analyzing technical issues and finding effective solutions.
-            </p>
+    <div class="project-tags">
+        <span>AWS</span>
+        <span>Docker</span>
+        <span>Terraform</span>
+        <span>Jenkins</span>
+        <span>Git</span>
+    </div>
+    <div class="architecture">
+        <h4>PROJECT ARCHITECTURE</h4>
+        <div class="arch-flow">
+            <div class="arch-node">
+                Developer
+                <small>Source Code</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                GitHub
+                <small>Version Control</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                Jenkins
+                <small>CI/CD</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                Docker
+                <small>Container</small>
+            </div>
         </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">02</div>
-            <h3>Communication</h3>
-            <p>
-                Sharing technical ideas and communicating clearly with teams.
-            </p>
-        </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">03</div>
-            <h3>Teamwork</h3>
-            <p>
-                Collaborating with others to achieve common goals.
-            </p>
-        </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">04</div>
-            <h3>Time Management</h3>
-            <p>
-                Prioritizing tasks and completing work efficiently.
-            </p>
-        </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">05</div>
-            <h3>Adaptability</h3>
-            <p>
-                Learning new technologies and adapting to changing environments.
-            </p>
+        <div class="arch-flow" style="margin-top:12px;">
+            <span class="arch-arrow">↓</span>
+            <div class="arch-node">
+                Terraform
+                <small>Infrastructure</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                AWS EC2
+                <small>Application</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                Load Balancer
+                <small>Traffic</small>
+            </div>
         </div>
     </div>
-</section>
-<!-- PROJECTS SECTION -->
-<section id="projects" class="section">
-    <h2 class="section-title">My Projects</h2>
-    <div class="projects-container">
-        <div class="project-card reveal">
-            <h3>End-to-End CI/CD Pipeline</h3>
-            <p>
-                Developed an end-to-end CI/CD project using AWS,
-                Docker, Terraform and Jenkins. Implemented cloud
-                infrastructure with EC2, VPC, Auto Scaling
-                and Load Balancer.
-            </p>
-            <a href="https://github.com/dilshad0444/AWS-Jenkins_CICD_Pipeline"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="project-btn">
-                View on GitHub →
-            </a>
-        </div>
-        <div class="project-card reveal">
-            <h3>AWS Server Monitoring</h3>
-            <p>
-                Created an AWS server monitoring setup using
-                Terraform, Prometheus, Grafana and Node Exporter
-                to monitor Linux server metrics.
-            </p>
-            <a href="https://github.com/dilshad0444/Aws_EC2-server-monitoring-and-targeting-using-terraform"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="project-btn">
-                View on GitHub →
-            </a>
-        </div>
-        <div class="project-card reveal">
-            <h3>Multi-Server Automation Using Ansible</h3>
-            <p>
-                Practiced multi-server automation using Ansible
-                and AWS EC2. Configured a controller node and
-                managed multiple Linux servers.
-            </p>
-            <a href="https://github.com/dilshad0444"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="project-btn">
-                View GitHub Profile →
-            </a>
+    <div class="project-gallery">
+        <h4>PROJECT SCREENSHOTS</h4>
+        <div class="gallery-grid">
+            <div class="screenshot-placeholder">
+                Add your AWS EC2 screenshot here
+            </div>
+            <div class="screenshot-placeholder">
+                Add your Jenkins pipeline screenshot here
+            </div>
         </div>
     </div>
-</section>
-<!-- DEVOPS WORKFLOW SECTION -->
-<section id="workflow" class="section">
-    <h2 class="section-title">My DevOps Workflow</h2>
-    <p class="workflow-intro">
-        From source code to cloud infrastructure: understanding
-        how modern DevOps tools work together.
+    <a href="https://github.com/dilshad0444/AWS-Jenkins_CICD_Pipeline"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="project-btn">
+        View GitHub Repository →
+    </a>
+</article>
+<!-- PROJECT 2 -->
+<article class="project-card reveal">
+    <span class="project-number">PROJECT 02</span>
+    <h3>AWS Server Monitoring</h3>
+    <p>
+        Created an AWS server monitoring setup using
+        Terraform, Prometheus, Grafana and Node Exporter
+        to monitor Linux server metrics.
     </p>
-    <div class="workflow-container">
-        <div class="workflow-card reveal">
-            <span class="workflow-number">01</span>
-            <h3>Code</h3>
-            <p>
-                Develop and maintain application source code for deployment.
-            </p>
-            <span class="workflow-tool">Application Development</span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">02</span>
-            <h3>Version Control</h3>
-            <p>
-                Track code changes and manage project repositories.
-            </p>
-            <span class="workflow-tool">Git & GitHub</span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">03</span>
-            <h3>CI/CD Automation</h3>
-            <p>
-                Automate application build and deployment workflows.
-            </p>
-            <span class="workflow-tool">Jenkins</span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">04</span>
-            <h3>Containerization</h3>
-            <p>
-                Package applications into portable containers
-                for consistent deployment.
-            </p>
-            <span class="workflow-tool">Docker</span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">05</span>
-            <h3>Infrastructure Provisioning</h3>
-            <p>
-                Create and manage cloud infrastructure using
-                Infrastructure as Code.
-            </p>
-            <span class="workflow-tool">Terraform & AWS</span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">06</span>
-            <h3>Configuration Management</h3>
-            <p>
-                Automate configuration and management across
-                multiple Linux servers.
-            </p>
-            <span class="workflow-tool">Ansible & Linux</span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">07</span>
-            <h3>Monitoring</h3>
-            <p>
-                Monitor infrastructure performance and
-                visualize server metrics.
-            </p>
-            <span class="workflow-tool">Prometheus & Grafana</span>
+    <div class="project-tags">
+        <span>AWS</span>
+        <span>Terraform</span>
+        <span>Prometheus</span>
+        <span>Grafana</span>
+        <span>Linux</span>
+    </div>
+    <div class="architecture">
+        <h4>PROJECT ARCHITECTURE</h4>
+        <div class="arch-flow">
+            <div class="arch-node">
+                Linux Server
+                <small>EC2 Instance</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                Node Exporter
+                <small>Port 9100</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                Prometheus
+                <small>Metrics</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                Grafana
+                <small>Dashboard</small>
+            </div>
         </div>
     </div>
-</section>
-<!-- EDUCATION SECTION -->
-<section id="education" class="section">
-    <h2 class="section-title">Education & Certifications</h2>
-    <div class="education-container">
-        <div class="education-card reveal">
-            <h3>Bachelor of Engineering</h3>
-            <p>Electronics and Communication Engineering</p>
-            <p>Dhanalakshmi Srinivasan College of Engineering</p>
-            <p>2023 – 2026</p>
-            <p>CGPA: 7.6</p>
-        </div>
-        <div class="education-card reveal">
-            <h3>Diploma in Engineering</h3>
-            <p>Automobile Engineering</p>
-            <p>Hindusthan Polytechnic College</p>
-            <p>2020 – 2023</p>
-            <p>Percentage: 83%</p>
-        </div>
-        <div class="education-card reveal">
-            <h3>Cloud AWS and DevOps</h3>
-            <p>Course Completion Certificate</p>
-            <a href="assets/Cloud_AWS_Devops_Certificate.pdf"
-               class="btn"
-               target="_blank"
-               rel="noopener noreferrer">
-                View Certificate →
-            </a>
+    <div class="project-gallery">
+        <h4>PROJECT SCREENSHOTS</h4>
+        <div class="gallery-grid">
+            <div class="screenshot-placeholder">
+                Add your Prometheus targets screenshot here
+            </div>
+            <div class="screenshot-placeholder">
+                Add your Grafana dashboard screenshot here
+            </div>
         </div>
     </div>
-</section>
-<!-- CONTACT SECTION -->
-<section id="contact" class="section">
-    <h2 class="section-title">Contact Me</h2>
-    <p class="contact-description">
-        Feel free to connect with me for opportunities,
-        collaborations and professional discussions.
+    <a href="https://github.com/dilshad0444/Aws_EC2-server-monitoring-and-targeting-using-terraform"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="project-btn">
+        View GitHub Repository →
+    </a>
+</article>
+<!-- PROJECT 3 -->
+<article class="project-card reveal">
+    <span class="project-number">PROJECT 03</span>
+    <h3>Multi-Server Automation Using Ansible</h3>
+    <p>
+        Practiced multi-server automation using Ansible
+        and AWS EC2. Configured a controller node and
+        managed multiple Linux servers.
     </p>
-    <div class="contact-container">
-        <div class="contact-card reveal">
-            <h3>Email</h3>
-            <a href="mailto:steevedilu@gmail.com">
-                steevedilu@gmail.com
-            </a>
+    <div class="project-tags">
+        <span>AWS EC2</span>
+        <span>Ansible</span>
+        <span>Linux</span>
+        <span>Docker</span>
+    </div>
+    <div class="architecture">
+        <h4>PROJECT ARCHITECTURE</h4>
+        <div class="arch-flow">
+            <div class="arch-node">
+                Controller
+                <small>Ansible Master</small>
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-node">
+                SSH
+                <small>Remote Access</small>
+            </div>
         </div>
-        <div class="contact-card reveal">
-            <h3>Phone</h3>
-            <a href="tel:+918056390528">
-                +91 8056390528
-            </a>
-        </div>
-        <div class="contact-card reveal">
-            <h3>LinkedIn</h3>
-            <a href="https://www.linkedin.com/in/dilshad-k-496816373"
-               target="_blank"
-               rel="noopener noreferrer">
-                Visit LinkedIn →
-            </a>
-        </div>
-        <div class="contact-card reveal">
-            <h3>GitHub</h3>
-            <a href="https://github.com/dilshad0444"
-               target="_blank"
-               rel="noopener noreferrer">
-                Visit GitHub →
-            </a>
+        <div class="arch-flow" style="margin-top:12px;">
+            <div class="arch-node">
+                Worker 1
+                <small>AWS EC2</small>
+            </div>
+            <div class="arch-node">
+                Worker 2
+                <small>AWS EC2</small>
+            </div>
         </div>
     </div>
+    <div class="project-gallery">
+        <h4>PROJECT SCREENSHOTS</h4>
+        <div class="gallery-grid">
+            <div class="screenshot-placeholder">
+                Add your Ansible inventory screenshot here
+            </div>
+            <div class="screenshot-placeholder">
+                Add your Ansible playbook output here
+            </div>
+        </div>
+    </div>
+    <a href="https://github.com/dilshad0444"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="project-btn">
+        View GitHub Profile →
+    </a>
+</article>
+</div>
 </section>
-<!-- BACK TO TOP BUTTON -->
-<button id="backToTop"
-        class="back-to-top"
-        title="Back to Top">
-    ↑
-</button>
+<!-- DEVOPS WORKFLOW -->
+<section id="workflow">
+<h2 class="section-title">My DevOps Workflow</h2>
+<p class="workflow-intro">
+    From source code to cloud infrastructure: understanding
+    how modern DevOps tools work together.
+</p>
+<div class="workflow-container">
+<div class="workflow-card reveal">
+    <span class="workflow-number">01</span>
+    <h3>Code</h3>
+    <p>Develop and maintain application source code for deployment.</p>
+    <span class="workflow-tool">Application Development</span>
+</div>
+<div class="workflow-card reveal">
+    <span class="workflow-number">02</span>
+    <h3>Version Control</h3>
+    <p>Track code changes and manage project repositories.</p>
+    <span class="workflow-tool">Git & GitHub</span>
+</div>
+<div class="workflow-card reveal">
+    <span class="workflow-number">03</span>
+    <h3>CI/CD Automation</h3>
+    <p>Automate application build and deployment workflows.</p>
+    <span class="workflow-tool">Jenkins</span>
+</div>
+<div class="workflow-card reveal">
+    <span class="workflow-number">04</span>
+    <h3>Containerization</h3>
+    <p>Package applications into portable containers for consistent deployment.</p>
+    <span class="workflow-tool">Docker</span>
+</div>
+<div class="workflow-card reveal">
+    <span class="workflow-number">05</span>
+    <h3>Infrastructure Provisioning</h3>
+    <p>Create and manage cloud infrastructure using Infrastructure as Code.</p>
+    <span class="workflow-tool">Terraform & AWS</span>
+</div>
+<div class="workflow-card reveal">
+    <span class="workflow-number">06</span>
+    <h3>Configuration Management</h3>
+    <p>Automate configuration and management across multiple Linux servers.</p>
+    <span class="workflow-tool">Ansible & Linux</span>
+</div>
+<div class="workflow-card reveal">
+    <span class="workflow-number">07</span>
+    <h3>Monitoring</h3>
+    <p>Monitor infrastructure performance and visualize server metrics.</p>
+    <span class="workflow-tool">Prometheus & Grafana</span>
+</div>
+</div>
+</section>
+<!-- EDUCATION -->
+<section id="education">
+<h2 class="section-title">Education & Certifications</h2>
+<div class="education-container">
+<div class="education-card reveal">
+    <h3>Bachelor of Engineering</h3>
+    <p>Electronics and Communication Engineering</p>
+    <p>Dhanalakshmi Srinivasan College of Engineering</p>
+    <p>2023 – 2026</p>
+    <p>CGPA: 7.6</p>
+</div>
+<div class="education-card reveal">
+    <h3>Diploma in Engineering</h3>
+    <p>Automobile Engineering</p>
+    <p>Hindusthan Polytechnic College</p>
+    <p>2020 – 2023</p>
+    <p>Percentage: 83%</p>
+</div>
+<div class="education-card reveal">
+    <h3>Cloud AWS and DevOps</h3>
+    <p>Course Completion Certificate</p>
+    <a href="assets/Cloud_AWS_Devops_Certificate.pdf"
+       class="btn"
+       target="_blank"
+       rel="noopener noreferrer">
+        View Certificate →
+    </a>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="section-title">Contact Me</h2>
+<p class="contact-description">
+    Feel free to connect with me for opportunities,
+    collaborations and professional discussions.
+</p>
+<div class="contact-container">
+<div class="contact-card reveal">
+    <h3>Email</h3>
+    <a href="mailto:steevedilu@gmail.com">
+        steevedilu@gmail.com
+    </a>
+</div>
+<div class="contact-card reveal">
+    <h3>Phone</h3>
+    <a href="tel:+918056390528">
+        +91 8056390528
+    </a>
+</div>
+<div class="contact-card reveal">
+    <h3>LinkedIn</h3>
+    <a href="https://www.linkedin.com/in/dilshad-k-496816373"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit LinkedIn →
+    </a>
+</div>
+<div class="contact-card reveal">
+    <h3>GitHub</h3>
+    <a href="https://github.com/dilshad0444"
+       target="_blank"
+       rel="noopener noreferrer">
+        Visit GitHub →
+    </a>
+</div>
+</div>
+</section>
+<!-- BACK TO TOP -->
+
+↑
 <!-- FOOTER -->
 <footer>
-    <p>
-        ©️ <span id="year">2026</span> Dilshad K |
-        Cloud & DevOps Engineer
-    </p>
+<p>
+    © <span id="year">2026</span> Dilshad K |
+    Cloud & DevOps Engineer
+</p>
 </footer>
 <!-- JAVASCRIPT -->
-<script src="script.js"></script>
+<script>
+/* =========================================
+   1. PARTICLE BACKGROUND
+========================================= */
+const canvas = document.getElementById("particles");
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        createParticles();
+    }
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 1;
+            this.speedX = (Math.random() - 0.5) * 0.5;
+            this.speedY = (Math.random() - 0.5) * 0.5;
+        }
+        move() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x < 0 || this.x > canvas.width) {
+                this.speedX *= -1;
+            }
+            if (this.y < 0 || this.y > canvas.height) {
+                this.speedY *= -1;
+            }
+        }
+        draw() {
+            ctx.fillStyle = "#aebbd0";
+            ctx.beginPath();
+            ctx.arc(
+                this.x,
+                this.y,
+                this.size,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+        }
+    }
+    function createParticles() {
+        particles = [];
+        const count = window.innerWidth < 600 ? 40 : 90;
+        for (let i = 0; i < count; i++) {
+            particles.push(new Particle());
+        }
+    }
+    function connectParticles() {
+        for (let a = 0; a < particles.length; a++) {
+            for (let b = a + 1; b < particles.length; b++) {
+                const dx = particles[a].x - particles[b].x;
+                const dy = particles[a].y - particles[b].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 130) {
+                    ctx.strokeStyle =
+                        `rgba(160,180,210,${1 - distance / 130})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[a].x, particles[a].y);
+                    ctx.lineTo(particles[b].x, particles[b].y);
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(particle => {
+            particle.move();
+            particle.draw();
+        });
+        connectParticles();
+        requestAnimationFrame(animate);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    animate();
+}
+/* =========================================
+   2. TYPING ANIMATION
+========================================= */
+const typingElement = document.getElementById("typing");
+if (typingElement && !prefersReducedMotion) {
+    const roles = [
+        "AWS Cloud Engineer",
+        "DevOps Engineer",
+        "Infrastructure Automation",
+        "Cloud Enthusiast"
+    ];
+    let roleIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+    function typeEffect() {
+        const currentRole = roles[roleIndex];
+        if (deleting) {
+            characterIndex--;
+            typingElement.textContent =
+                currentRole.substring(0, characterIndex);
+        } else {
+            characterIndex++;
+            typingElement.textContent =
+                currentRole.substring(0, characterIndex);
+        }
+        let speed = deleting ? 50 : 100;
+        if (!deleting && characterIndex === currentRole.length) {
+            deleting = true;
+            speed = 1500;
+        } else if (deleting && characterIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+        }
+        setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+} else if (typingElement) {
+    typingElement.textContent = "Cloud & DevOps Engineer";
+}
+/* =========================================
+   3. SCROLL REVEAL
+========================================= */
+const revealElements = document.querySelectorAll(".reveal");
+if (prefersReducedMotion ||
+    !("IntersectionObserver" in window)) {
+    revealElements.forEach(element => {
+        element.classList.add("reveal-active");
+    });
+} else {
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("reveal-active");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+}
+/* =========================================
+   4. MOBILE HAMBURGER MENU
+========================================= */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+function closeMobileMenu() {
+    if (!menuToggle || !navLinks) return;
+    menuToggle.classList.remove("active");
+    navLinks.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+}
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function() {
+        const isOpen = navLinks.classList.toggle("active");
+        menuToggle.classList.toggle("active");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMobileMenu);
+    });
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeMobileMenu();
+        }
+    });
+    document.addEventListener("click", function(event) {
+        if (!menuToggle.contains(event.target) &&
+            !navLinks.contains(event.target)) {
+            closeMobileMenu();
+        }
+    });
+}
+/* =========================================
+   5. CURRENT YEAR
+========================================= */
+const footerYear = document.getElementById("year");
+if (footerYear) {
+    footerYear.textContent = new Date().getFullYear();
+}
+/* =========================================
+   6. BACK TO TOP
+========================================= */
+const backToTop = document.getElementById("backToTop");
+if (backToTop) {
+    window.addEventListener("scroll", function() {
+        if (window.scrollY > 300) {
+            backToTop.classList.add("visible");
+        } else {
+            backToTop.classList.remove("visible");
+        }
+    });
+    backToTop.addEventListener("click", function() {
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+    });
+}
+/* =========================================
+   7. PROFILE PRELOADER
+========================================= */
+window.addEventListener("load", function() {
+    const preloader = document.getElementById("preloader");
+    if (preloader) {
+        setTimeout(function() {
+            preloader.classList.add("hide-loader");
+            setTimeout(function() {
+                preloader.remove();
+            }, 650);
+        }, 1000);
+    }
+});
+</script>
 </body>
 </html>
