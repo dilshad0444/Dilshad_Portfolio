@@ -943,3 +943,144 @@ footer p {
     }
 
 }
+/* =========================================
+   PROFESSIONAL SKILLS SECTION
+========================================= */
+
+.professional-intro,
+.workflow-intro {
+    text-align: center;
+    color: #a5a8b0;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: -20px auto 45px;
+}
+
+.professional-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.professional-card {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.professional-card:hover {
+    transform: translateY(-8px);
+    border-color: #c4c8d0;
+    box-shadow: 0 0 25px rgba(220, 225, 235, 0.12);
+}
+
+.professional-icon {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #858b98;
+    margin-bottom: 22px;
+}
+
+.professional-card h3 {
+    color: #e8e9ec;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.professional-card p {
+    color: #a5a8b0;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   DEVOPS WORKFLOW SECTION
+========================================= */
+
+.workflow-container {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+}
+
+.workflow-card {
+    position: relative;
+    padding: 30px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+.workflow-card:hover {
+    transform: translateY(-5px);
+    border-color: #d1d5dc;
+    box-shadow: 0 0 25px rgba(220, 225, 235, 0.12);
+}
+
+.workflow-number {
+    display: inline-block;
+    color: #9299a6;
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.workflow-card h3 {
+    color: #e8e9ec;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.workflow-card p {
+    color: #a5a8b0;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.workflow-tool {
+    display: inline-block;
+    padding: 9px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    color: #d5d8df;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .professional-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .professional-card {
+        padding: 25px;
+    }
+
+    .workflow-card {
+        padding: 25px;
+    }
+
+    .workflow-card h3 {
+        font-size: 21px;
+    }
+
+    .professional-intro,
+    .workflow-intro {
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+}
