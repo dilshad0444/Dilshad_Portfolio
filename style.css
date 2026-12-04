@@ -1084,3 +1084,70 @@ footer p {
     }
 
 }
+/* =========================================
+   PROFILE LOADING ANIMATION
+========================================= */
+
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: #0b0c0e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader.hide-loader {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-profile {
+    width: 125px;
+    height: 125px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loader-profile img {
+    width: 105px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #d5d8df;
+}
+
+.loader-ring {
+    position: absolute;
+    inset: 0;
+    border: 3px solid transparent;
+    border-top: 3px solid #ffffff;
+    border-right: 3px solid #9299a6;
+    border-radius: 50%;
+    animation: profileSpin 0.9s linear infinite;
+}
+
+@keyframes profileSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#preloader h2 {
+    margin-top: 25px;
+    color: #e8e9ec;
+    letter-spacing: 5px;
+    font-size: 22px;
+}
+
+#preloader p {
+    margin-top: 10px;
+    color: #9299a6;
+    letter-spacing: 2px;
+    font-size: 12px;
+}

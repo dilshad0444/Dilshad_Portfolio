@@ -6,7 +6,6 @@
 <meta name="description" content="Dilshad K - Aspiring Cloud and DevOps Engineer. Explore my AWS, Terraform, Docker, Jenkins, Ansible and monitoring projects.">
 <title>Dilshad K | Cloud & DevOps Engineer</title>
 <link rel="stylesheet" href="style.css">
-<!-- DARK BACKGROUND FIX -->
 <style>
     html,
     body {
@@ -19,6 +18,15 @@
 </style>
 </head>
 <body>
+<!-- PROFILE LOADING ANIMATION -->
+<div id="preloader">
+    <div class="loader-profile">
+        <img src="assets/profile.jpg.jpeg" alt="Dilshad Profile">
+        <div class="loader-ring"></div>
+    </div>
+    <h2>DILSHAD.K</h2>
+    <p>Cloud & DevOps Engineer</p>
+</div>
 <!-- PARTICLE BACKGROUND -->
 <canvas id="particles"></canvas>
 <!-- NAVIGATION -->
@@ -29,9 +37,7 @@
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
-            <li><a href="#professional-skills">Professional Skills</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="#workflow">DevOps Workflow</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -92,7 +98,7 @@
         </p>
     </div>
 </section>
-<!-- TECHNICAL SKILLS SECTION -->
+<!-- SKILLS SECTION -->
 <section id="skills" class="section">
     <h2 class="section-title">Technical Skills</h2>
     <div class="skills-container">
@@ -135,56 +141,6 @@
         <div class="skill-card reveal">
             <h3>Kubernetes</h3>
             <p>Container orchestration - Learning</p>
-        </div>
-    </div>
-</section>
-<!-- PROFESSIONAL SKILLS SECTION -->
-<section id="professional-skills" class="section">
-    <h2 class="section-title">Professional Skills</h2>
-    <p class="professional-intro">
-        Skills that help me collaborate, solve problems
-        and grow as a Cloud and DevOps Engineer.
-    </p>
-    <div class="professional-container">
-        <div class="professional-card reveal">
-            <div class="professional-icon">01</div>
-            <h3>Problem Solving</h3>
-            <p>
-                Analyzing technical issues and finding
-                effective solutions.
-            </p>
-        </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">02</div>
-            <h3>Communication</h3>
-            <p>
-                Sharing technical ideas and communicating
-                clearly with teams.
-            </p>
-        </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">03</div>
-            <h3>Teamwork</h3>
-            <p>
-                Collaborating with others to achieve
-                common goals.
-            </p>
-        </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">04</div>
-            <h3>Time Management</h3>
-            <p>
-                Prioritizing tasks and completing
-                work efficiently.
-            </p>
-        </div>
-        <div class="professional-card reveal">
-            <div class="professional-icon">05</div>
-            <h3>Adaptability</h3>
-            <p>
-                Learning new technologies and adapting
-                to changing environments.
-            </p>
         </div>
     </div>
 </section>
@@ -237,93 +193,6 @@
         </div>
     </div>
 </section>
-<!-- DEVOPS WORKFLOW SECTION -->
-<section id="workflow" class="section">
-    <h2 class="section-title">My DevOps Workflow</h2>
-    <p class="workflow-intro">
-        From source code to cloud infrastructure:
-        understanding how modern DevOps tools work together.
-    </p>
-    <div class="workflow-container">
-        <div class="workflow-card reveal">
-            <span class="workflow-number">01</span>
-            <h3>Code</h3>
-            <p>
-                Develop and maintain application source code
-                for deployment.
-            </p>
-            <span class="workflow-tool">
-                Application Development
-            </span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">02</span>
-            <h3>Version Control</h3>
-            <p>
-                Track code changes and manage project
-                repositories.
-            </p>
-            <span class="workflow-tool">
-                Git & GitHub
-            </span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">03</span>
-            <h3>CI/CD Automation</h3>
-            <p>
-                Automate application build and deployment
-                workflows.
-            </p>
-            <span class="workflow-tool">
-                Jenkins
-            </span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">04</span>
-            <h3>Containerization</h3>
-            <p>
-                Package applications into portable
-                containers for consistent deployment.
-            </p>
-            <span class="workflow-tool">
-                Docker
-            </span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">05</span>
-            <h3>Infrastructure Provisioning</h3>
-            <p>
-                Create and manage cloud infrastructure
-                using Infrastructure as Code.
-            </p>
-            <span class="workflow-tool">
-                Terraform & AWS
-            </span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">06</span>
-            <h3>Configuration Management</h3>
-            <p>
-                Automate configuration and management
-                across multiple Linux servers.
-            </p>
-            <span class="workflow-tool">
-                Ansible & Linux
-            </span>
-        </div>
-        <div class="workflow-card reveal">
-            <span class="workflow-number">07</span>
-            <h3>Monitoring</h3>
-            <p>
-                Monitor infrastructure performance
-                and visualize server metrics.
-            </p>
-            <span class="workflow-tool">
-                Prometheus & Grafana
-            </span>
-        </div>
-    </div>
-</section>
 <!-- EDUCATION SECTION -->
 <section id="education" class="section">
     <h2 class="section-title">Education & Certifications</h2>
@@ -345,7 +214,7 @@
         <div class="education-card reveal">
             <h3>Cloud AWS and DevOps</h3>
             <p>Course Completion Certificate</p>
-            <a href="assets/Cloud_AWS_Devops_Certificate.pdf"
+            <a href="assets/Cloud_AWS_DevOps_Certificate.pdf"
                class="btn"
                target="_blank"
                rel="noopener noreferrer">
@@ -401,7 +270,7 @@
 <!-- FOOTER -->
 <footer>
     <p>
-        ©️ <span id="year">2026</span> Dilshad K |
+        © <span id="year">2026</span> Dilshad K |
         Cloud & DevOps Engineer
     </p>
 </footer>

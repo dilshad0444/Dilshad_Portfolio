@@ -306,3 +306,23 @@ if (backToTop) {
     });
 
 }
+// =========================================
+// PROFILE PRELOADER
+// =========================================
+
+window.addEventListener("load", function () {
+
+    const preloader = document.getElementById("preloader");
+
+    if (preloader) {
+        setTimeout(function () {
+            preloader.classList.add("hide-loader");
+
+            setTimeout(function () {
+                preloader.remove();
+            }, 650);
+
+        }, 1000);
+    }
+
+});
