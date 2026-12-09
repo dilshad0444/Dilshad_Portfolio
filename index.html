@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dilshad K - Aspiring Cloud and DevOps Engineer. Explore my AWS, Terraform, Docker, Jenkins, Ansible and monitoring projects.">
+    <meta name="description" content="Dilshad K - Aspiring Cloud and DevOps Engineer. Explore my AWS, Terraform, Docker, Jenkins, GitLab CI/CD, Kubernetes and monitoring projects.">
     <title>Dilshad K | Cloud & DevOps Engineer</title>
     <link rel="icon" href="assets/profile.jpg.jpeg" type="image/jpeg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
     <style>
-        /* ================================
-           1. GLOBAL SETTINGS
-        ================================= */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 90px;
         }
+
         body {
             min-height: 100vh;
             background: #0b0c0e;
@@ -27,23 +27,25 @@
             font-family: Arial, sans-serif;
             overflow-x: hidden;
         }
+
         a {
             text-decoration: none;
             color: inherit;
         }
+
         ul {
             list-style: none;
         }
+
         button {
             font-family: inherit;
         }
+
         ::selection {
             background: #d5d8df;
             color: #08090b;
         }
-        /* ================================
-           2. PARTICLE BACKGROUND
-        ================================= */
+
         #particles {
             position: fixed;
             inset: 0;
@@ -52,16 +54,19 @@
             z-index: 0;
             pointer-events: none;
         }
+
         header,
         section,
         footer {
             position: relative;
             z-index: 1;
         }
+
         section {
             padding: 110px 8%;
             background: rgba(11, 12, 14, 0.48);
         }
+
         .section-title {
             position: relative;
             font-size: 42px;
@@ -69,6 +74,7 @@
             margin-bottom: 60px;
             color: #fff;
         }
+
         .section-title::after {
             content: "";
             position: absolute;
@@ -80,9 +86,9 @@
             transform: translateX(-50%);
             border-radius: 10px;
         }
-        /* ================================
-           3. HEADER AND NAVIGATION
-        ================================= */
+
+        /* HEADER */
+
         header {
             position: sticky;
             top: 0;
@@ -91,6 +97,7 @@
             backdrop-filter: blur(15px);
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
+
         .navbar {
             width: 100%;
             min-height: 85px;
@@ -99,29 +106,35 @@
             justify-content: space-between;
             align-items: center;
         }
+
         .logo {
             font-size: 30px;
             font-weight: bold;
             letter-spacing: 3px;
             color: #fff;
         }
+
         .logo span {
             color: #9ca8b9;
         }
+
         .nav-links {
             display: flex;
             align-items: center;
             gap: 28px;
         }
+
         .nav-links a {
             font-size: 13px;
             color: #c5c5c5;
             transition: 0.3s;
         }
+
         .nav-links a:hover {
             color: #fff;
             text-shadow: 0 0 12px #fff;
         }
+
         .menu-toggle {
             display: none;
             border: 1px solid rgba(255,255,255,0.2);
@@ -133,9 +146,9 @@
             border-radius: 8px;
             cursor: pointer;
         }
-        /* ================================
-           4. HERO SECTION
-        ================================= */
+
+        /* HERO */
+
         .hero {
             min-height: 95vh;
             display: flex;
@@ -148,6 +161,7 @@
                 rgba(130,140,160,0.13),
                 transparent 60%);
         }
+
         .profile-img {
             width: 320px;
             height: 320px;
@@ -159,6 +173,7 @@
             box-shadow: 0 0 30px rgba(200,210,230,0.35);
             animation: profileGlow 3s infinite alternate;
         }
+
         @keyframes profileGlow {
             from {
                 box-shadow: 0 0 15px rgba(200,210,230,0.2);
@@ -167,27 +182,32 @@
                 box-shadow: 0 0 45px rgba(200,210,230,0.65);
             }
         }
+
         .welcome {
             margin-top: 30px;
             color: #bfc7d4;
             font-size: 17px;
             letter-spacing: 5px;
         }
+
         .hero h1 {
             font-size: clamp(48px, 7vw, 78px);
             margin: 15px 0;
             color: #fff;
         }
+
         .hero-role {
             font-size: 28px;
             color: #aebbd0;
             min-height: 38px;
         }
+
         #typing {
             color: #fff;
             border-right: 2px solid #fff;
             padding-right: 5px;
         }
+
         .hero-description {
             max-width: 800px;
             margin: 25px auto;
@@ -195,6 +215,7 @@
             font-size: 17px;
             line-height: 1.8;
         }
+
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
@@ -202,6 +223,7 @@
             gap: 18px;
             margin-top: 20px;
         }
+
         .btn {
             display: inline-block;
             padding: 14px 28px;
@@ -212,19 +234,21 @@
             transition: 0.35s;
             font-size: 14px;
         }
+
         .btn:hover {
             background: #e5e8ee;
             color: #090a0c;
             box-shadow: 0 0 25px rgba(220,230,255,0.5);
             transform: translateY(-4px);
         }
+
         .btn-primary {
             background: #e5e8ee;
             color: #090a0c;
         }
-        /* ================================
-           5. ABOUT SECTION
-        ================================= */
+
+        /* ABOUT */
+
         .about-card {
             max-width: 1000px;
             margin: auto;
@@ -237,18 +261,20 @@
             color: #c5c5c5;
             transition: 0.4s;
         }
+
         .about-card:hover {
             border-color: #aebbd0;
             box-shadow: 0 0 30px rgba(180,195,220,0.12);
         }
-        /* ================================
-           6. TECHNICAL SKILLS
-        ================================= */
+
+        /* TECHNICAL SKILLS */
+
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 25px;
         }
+
         .skill-card {
             padding: 35px 25px;
             text-align: center;
@@ -257,11 +283,13 @@
             border: 1px solid rgba(255,255,255,0.12);
             transition: 0.4s;
         }
+
         .skill-card:hover {
             transform: translateY(-10px);
             border-color: #c5d0e0;
             box-shadow: 0 0 25px rgba(180,200,230,0.2);
         }
+
         .skill-icon {
             height: 65px;
             margin-bottom: 18px;
@@ -269,28 +297,32 @@
             justify-content: center;
             align-items: center;
         }
+
         .skill-icon i {
             font-size: 52px;
             color: #d7dce5;
         }
+
         .skill-icon img {
             width: 55px;
             height: 55px;
             object-fit: contain;
         }
+
         .skill-card h3 {
             font-size: 20px;
             margin-bottom: 12px;
             color: #fff;
         }
+
         .skill-card p {
             color: #aaa;
             line-height: 1.7;
             font-size: 14px;
         }
-        /* ================================
-           7. PROFESSIONAL SKILLS
-        ================================= */
+
+        /* PROFESSIONAL SKILLS */
+
         .professional-intro,
         .workflow-intro {
             text-align: center;
@@ -299,11 +331,13 @@
             margin: -20px auto 45px;
             line-height: 1.8;
         }
+
         .professional-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 25px;
         }
+
         .professional-card {
             padding: 35px 25px;
             text-align: center;
@@ -312,32 +346,37 @@
             border: 1px solid rgba(255,255,255,0.12);
             transition: 0.4s;
         }
+
         .professional-card:hover {
             transform: translateY(-8px);
             border-color: #c5d0e0;
             box-shadow: 0 0 25px rgba(180,200,230,0.18);
         }
+
         .professional-icon {
             font-size: 35px;
             margin-bottom: 18px;
         }
+
         .professional-card h3 {
             margin-bottom: 12px;
             color: white;
         }
+
         .professional-card p {
             color: #aaa;
             line-height: 1.7;
             font-size: 14px;
         }
-        /* ================================
-           8. PROJECT CARDS
-        ================================= */
+
+        /* PROJECTS */
+
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 30px;
         }
+
         .project-card {
             position: relative;
             overflow: hidden;
@@ -351,6 +390,7 @@
             border: 1px solid rgba(255,255,255,0.13);
             transition: 0.4s;
         }
+
         .project-card::before {
             content: "";
             position: absolute;
@@ -361,28 +401,34 @@
             background: linear-gradient(90deg, transparent, #fff, transparent);
             transition: 0.7s;
         }
+
         .project-card:hover::before {
             left: 100%;
         }
+
         .project-card:hover {
             transform: translateY(-10px);
             border-color: #c5d0e0;
             box-shadow: 0 0 35px rgba(180,200,230,0.17);
         }
+
         .project-icon {
             font-size: 42px;
             margin-bottom: 20px;
         }
+
         .project-card h3 {
             font-size: 23px;
             margin-bottom: 15px;
             color: white;
         }
+
         .project-card > p {
             color: #b5b5b5;
             line-height: 1.8;
             font-size: 15px;
         }
+
         .project-label {
             margin-top: 25px;
             margin-bottom: 15px;
@@ -391,12 +437,14 @@
             letter-spacing: 1px;
             text-transform: uppercase;
         }
+
         .tech-list {
             display: flex;
             flex-wrap: wrap;
             gap: 9px;
             margin: 15px 0 25px;
         }
+
         .tech-list span {
             font-size: 12px;
             color: #dce3ed;
@@ -405,6 +453,7 @@
             border-radius: 20px;
             background: rgba(200,210,230,0.06);
         }
+
         .github-btn {
             display: inline-block;
             margin-top: 22px;
@@ -414,14 +463,15 @@
             font-size: 13px;
             transition: 0.3s;
         }
+
         .github-btn:hover {
             background: #e5e8ee;
             color: #08090b;
             box-shadow: 0 0 20px rgba(220,230,255,0.3);
         }
-        /* ================================
-           9. ANIMATED PROJECT STRUCTURE
-        ================================= */
+
+        /* ANIMATED PROJECT ARCHITECTURE */
+
         .architecture {
             margin-top: 20px;
             padding: 20px 12px;
@@ -429,6 +479,7 @@
             background: rgba(0,0,0,0.3);
             border: 1px solid rgba(255,255,255,0.09);
         }
+
         .architecture-title {
             color: #cbd5e3;
             font-size: 13px;
@@ -436,6 +487,7 @@
             letter-spacing: 1px;
             text-align: center;
         }
+
         .architecture-flow {
             display: flex;
             align-items: center;
@@ -443,6 +495,7 @@
             flex-wrap: wrap;
             gap: 8px;
         }
+
         .architecture-node {
             position: relative;
             min-width: 90px;
@@ -455,17 +508,20 @@
             font-size: 12px;
             animation: nodeGlow 3s infinite alternate;
         }
+
         .architecture-node small {
             display: block;
             margin-top: 5px;
             color: #9faec3;
             font-size: 10px;
         }
+
         .architecture-arrow {
             color: #aebbd0;
             font-size: 20px;
             animation: arrowPulse 1.5s infinite;
         }
+
         @keyframes nodeGlow {
             from {
                 box-shadow: 0 0 3px rgba(200,220,255,0.05);
@@ -474,6 +530,7 @@
                 box-shadow: 0 0 14px rgba(200,220,255,0.25);
             }
         }
+
         @keyframes arrowPulse {
             0%, 100% {
                 opacity: 0.35;
@@ -484,6 +541,7 @@
                 transform: translateX(4px);
             }
         }
+
         .architecture-note {
             margin-top: 18px;
             color: #929eaf;
@@ -491,13 +549,14 @@
             line-height: 1.7;
             text-align: center;
         }
-        /* ================================
-           10. DEVOPS WORKFLOW
-        ================================= */
+
+        /* DEVOPS WORKFLOW */
+
         .workflow-container {
             max-width: 850px;
             margin: auto;
         }
+
         .workflow-card {
             position: relative;
             padding: 30px;
@@ -507,11 +566,13 @@
             border-radius: 18px;
             transition: 0.4s;
         }
+
         .workflow-card:hover {
             transform: translateX(8px);
             border-color: #c5d0e0;
             box-shadow: 0 0 25px rgba(180,200,230,0.15);
         }
+
         .workflow-number {
             display: inline-flex;
             justify-content: center;
@@ -524,22 +585,26 @@
             font-weight: bold;
             margin-right: 15px;
         }
+
         .workflow-card h3 {
             display: inline-block;
             font-size: 20px;
             color: white;
         }
+
         .workflow-card p {
             margin-top: 15px;
             color: #aaa;
             line-height: 1.7;
         }
+
         .workflow-tools {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             margin-top: 15px;
         }
+
         .workflow-tool {
             font-size: 12px;
             padding: 7px 12px;
@@ -548,14 +613,15 @@
             border-radius: 20px;
             color: #dce3ed;
         }
-        /* ================================
-           11. EDUCATION
-        ================================= */
+
+        /* EDUCATION */
+
         .education-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 25px;
         }
+
         .education-card {
             padding: 35px;
             background: rgba(255,255,255,0.035);
@@ -563,21 +629,25 @@
             border-radius: 18px;
             transition: 0.4s;
         }
+
         .education-card:hover {
             transform: translateY(-7px);
             border-color: #c5d0e0;
             box-shadow: 0 0 25px rgba(180,200,230,0.15);
         }
+
         .education-card h3 {
             color: white;
             font-size: 21px;
             margin-bottom: 15px;
         }
+
         .education-card p {
             color: #aaa;
             line-height: 1.8;
             font-size: 15px;
         }
+
         .certificate-link {
             display: inline-block;
             margin-top: 20px;
@@ -585,13 +655,14 @@
             border-bottom: 1px solid #dce3ed;
             padding-bottom: 5px;
         }
+
         .certificate-link:hover {
             color: white;
             text-shadow: 0 0 10px white;
         }
-        /* ================================
-           12. CONTACT
-        ================================= */
+
+        /* CONTACT */
+
         .contact-grid {
             max-width: 900px;
             margin: auto;
@@ -599,6 +670,7 @@
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
         }
+
         .contact-card {
             padding: 25px;
             text-align: center;
@@ -608,22 +680,25 @@
             transition: 0.3s;
             overflow-wrap: anywhere;
         }
+
         .contact-card:hover {
             transform: translateY(-6px);
             border-color: #c5d0e0;
             box-shadow: 0 0 20px rgba(180,200,230,0.15);
         }
+
         .contact-card h3 {
             margin-bottom: 10px;
             color: white;
         }
+
         .contact-card p {
             color: #aaa;
             font-size: 14px;
         }
-        /* ================================
-           13. FOOTER
-        ================================= */
+
+        /* FOOTER */
+
         footer {
             text-align: center;
             padding: 30px 15px;
@@ -632,9 +707,9 @@
             color: #888;
             font-size: 14px;
         }
-        /* ================================
-           14. BACK TO TOP
-        ================================= */
+
+        /* BACK TO TOP */
+
         #backToTop {
             position: fixed;
             display: none;
@@ -651,25 +726,27 @@
             cursor: pointer;
             transition: 0.3s;
         }
+
         #backToTop:hover {
             transform: translateY(-6px);
             box-shadow: 0 0 25px rgba(220,230,255,0.5);
         }
-        /* ================================
-           15. SCROLL REVEAL
-        ================================= */
+
+        /* SCROLL REVEAL */
+
         .reveal {
             opacity: 0;
             transform: translateY(40px);
             transition: opacity 0.9s, transform 0.9s;
         }
+
         .reveal-active {
             opacity: 1;
             transform: translateY(0);
         }
-        /* ================================
-           16. PRELOADER
-        ================================= */
+
+        /* PRELOADER */
+
         #preloader {
             position: fixed;
             inset: 0;
@@ -681,10 +758,12 @@
             background: #090a0c;
             transition: opacity 0.6s, visibility 0.6s;
         }
+
         #preloader.hide-loader {
             opacity: 0;
             visibility: hidden;
         }
+
         .loader-profile {
             width: 160px;
             height: 160px;
@@ -694,6 +773,7 @@
             align-items: center;
             animation: circlePulse 2s infinite alternate;
         }
+
         .loader-profile img {
             width: 138px;
             height: 138px;
@@ -702,6 +782,7 @@
             border: 3px solid #dce3ed;
             box-shadow: 0 0 25px rgba(220,230,255,0.4);
         }
+
         .loader-ring {
             position: absolute;
             inset: 0;
@@ -711,11 +792,13 @@
             border-radius: 50%;
             animation: profileSpin 2s linear infinite;
         }
+
         @keyframes profileSpin {
             to {
                 transform: rotate(360deg);
             }
         }
+
         @keyframes circlePulse {
             from {
                 transform: scale(0.97);
@@ -724,42 +807,50 @@
                 transform: scale(1.04);
             }
         }
+
         #preloader h2 {
             margin-top: 28px;
             color: white;
             letter-spacing: 5px;
             font-size: 23px;
         }
+
         #preloader p {
             margin-top: 10px;
             color: #929eaf;
             letter-spacing: 2px;
             font-size: 13px;
         }
-        /* ================================
-           17. RESPONSIVE DESIGN
-        ================================= */
+
+        /* RESPONSIVE */
+
         @media (max-width: 1000px) {
             .navbar {
                 padding: 0 6%;
             }
+
             .nav-links {
                 gap: 17px;
             }
+
             .nav-links a {
                 font-size: 12px;
             }
+
             section {
                 padding: 90px 6%;
             }
         }
+
         @media (max-width: 800px) {
             .menu-toggle {
                 display: block;
             }
+
             .navbar {
                 min-height: 75px;
             }
+
             .nav-links {
                 position: absolute;
                 top: 75px;
@@ -773,95 +864,120 @@
                 background: rgba(10,11,13,0.98);
                 border-bottom: 1px solid rgba(255,255,255,0.12);
             }
+
             .nav-links.active {
                 display: flex;
             }
+
             .nav-links a {
                 display: block;
                 width: 100%;
                 padding: 14px 0;
                 font-size: 15px;
             }
+
             .skills-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
             .projects-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
             .profile-img {
                 width: 270px;
                 height: 270px;
             }
+
             .education-grid {
                 grid-template-columns: 1fr;
             }
         }
+
         @media (max-width: 600px) {
             section {
                 padding: 75px 6%;
             }
+
             .hero {
                 min-height: 90vh;
             }
+
             .profile-img {
                 width: 230px;
                 height: 230px;
             }
+
             .welcome {
                 font-size: 13px;
                 letter-spacing: 3px;
             }
+
             .hero h1 {
                 font-size: 43px;
             }
+
             .hero-role {
                 font-size: 21px;
             }
+
             .hero-description {
                 font-size: 15px;
                 padding: 0 10px;
             }
+
             .section-title {
                 font-size: 34px;
                 margin-bottom: 50px;
             }
+
             .about-card {
                 padding: 28px;
                 font-size: 16px;
             }
+
             .skills-grid,
             .projects-grid,
             .contact-grid {
                 grid-template-columns: 1fr;
             }
+
             .skill-card {
                 padding: 28px 20px;
             }
+
             .project-card {
                 padding: 27px 22px;
             }
+
             .architecture-flow {
                 gap: 7px;
             }
+
             .architecture-node {
                 min-width: 80px;
                 font-size: 11px;
                 padding: 11px 7px;
             }
+
             .architecture-arrow {
                 font-size: 16px;
             }
+
             .workflow-card {
                 padding: 23px;
             }
+
             .workflow-card h3 {
                 font-size: 17px;
             }
+
             .workflow-number {
                 width: 35px;
                 height: 35px;
                 margin-right: 8px;
             }
+
             #backToTop {
                 width: 48px;
                 height: 48px;
@@ -869,34 +985,41 @@
                 bottom: 18px;
             }
         }
+
         @media (max-width: 380px) {
             .hero h1 {
                 font-size: 35px;
             }
+
             .profile-img {
                 width: 200px;
                 height: 200px;
             }
+
             .welcome {
                 font-size: 11px;
             }
+
             .hero-role {
                 font-size: 18px;
             }
+
             .btn {
                 padding: 12px 19px;
                 font-size: 12px;
             }
+
             .section-title {
                 font-size: 29px;
             }
+
             .project-card {
                 padding: 23px 18px;
             }
         }
-        /* ================================
-           18. REDUCED MOTION
-        ================================= */
+
+        /* REDUCED MOTION */
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -906,6 +1029,7 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
+
             .reveal {
                 opacity: 1;
                 transform: none;
@@ -913,8 +1037,11 @@
         }
     </style>
 </head>
+
 <body>
+
     <!-- PRELOADER -->
+
     <div id="preloader">
         <div class="loader-profile">
             <img src="assets/profile.jpg.jpeg" alt="Dilshad profile">
@@ -923,12 +1050,17 @@
         <h2>DILSHAD K</h2>
         <p>CLOUD & DEVOPS ENGINEER</p>
     </div>
+
     <!-- PARTICLE BACKGROUND -->
+
     <canvas id="particles"></canvas>
+
     <!-- HEADER -->
+
     <header>
         <nav class="navbar">
             <a href="#home" class="logo">D<span>K.</span></a>
+
             <button
                 class="menu-toggle"
                 id="menuToggle"
@@ -937,6 +1069,7 @@
                 aria-controls="navLinks">
                 ☰
             </button>
+
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -949,29 +1082,43 @@
             </ul>
         </nav>
     </header>
+
     <!-- HERO -->
+
     <section class="hero" id="home">
+
         <img
             src="assets/profile.jpg.jpeg"
             alt="Dilshad K"
             class="profile-img">
+
         <p class="welcome">ASPIRING CLOUD & DEVOPS ENGINEER</p>
+
         <h1>Dilshad K</h1>
+
         <div class="hero-role">
             <span id="typing">AWS Cloud Engineer</span>
         </div>
+
         <p class="hero-description">
             I build and automate cloud infrastructure using AWS,
-            Terraform, Docker, Jenkins, Ansible and modern DevOps practices.
+            Terraform, Docker, Jenkins, GitLab CI/CD, Kubernetes
+            and modern DevOps practices.
         </p>
+
         <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
+
+            <a href="#projects" class="btn btn-primary">
+                View Projects
+            </a>
+
             <a
                 href="assets/Dilshad_K_Resume.pdf"
                 class="btn"
                 target="_blank">
                 Download Resume
             </a>
+
             <a
                 href="https://www.linkedin.com/in/dilshad-k-496816373"
                 class="btn"
@@ -979,33 +1126,55 @@
                 rel="noopener noreferrer">
                 LinkedIn
             </a>
+
         </div>
     </section>
+
     <!-- ABOUT -->
+
     <section id="about">
+
         <h2 class="section-title reveal">About Me</h2>
+
         <div class="about-card reveal">
+
             I am an Electronics and Communication Engineering graduate
             transitioning into Cloud Computing and DevOps.
+
             <br><br>
+
             I have hands-on learning experience with AWS cloud services,
             Linux administration, Terraform infrastructure automation,
-            Docker containerization, Jenkins CI/CD pipelines and Ansible
-            configuration management.
+            Docker containerization, Jenkins and GitLab CI/CD pipelines.
+
             <br><br>
-            I have also explored infrastructure monitoring using
-            Prometheus, Node Exporter and Grafana. Currently, I am learning
-            Kubernetes and continuously improving my cloud and automation
-            skills.
+
+            I have also worked on infrastructure monitoring using
+            Prometheus, Node Exporter and Grafana, along with
+            configuration management using Ansible.
+
             <br><br>
+
+            I have explored Kubernetes and container orchestration
+            concepts and continuously improve my cloud and automation
+            skills through practical projects.
+
+            <br><br>
+
             My goal is to build scalable, reliable and automated
             infrastructure while growing as a Cloud and DevOps Engineer.
+
         </div>
     </section>
+
     <!-- TECHNICAL SKILLS -->
+
     <section id="skills">
+
         <h2 class="section-title reveal">Technical Skills</h2>
+
         <div class="skills-grid">
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-amazonwebservices-plain-wordmark"></i>
@@ -1013,6 +1182,7 @@
                 <h3>AWS</h3>
                 <p>EC2, VPC, ALB, Auto Scaling, S3 and IAM fundamentals.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-linux-plain"></i>
@@ -1020,6 +1190,7 @@
                 <h3>Linux</h3>
                 <p>Linux commands, file management, permissions and administration.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-git-plain"></i>
@@ -1027,6 +1198,15 @@
                 <h3>Git & GitHub</h3>
                 <p>Version control, repositories, commits, branches and collaboration.</p>
             </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">
+                    <i class="devicon-gitlab-plain"></i>
+                </div>
+                <h3>GitLab</h3>
+                <p>GitLab repositories, CI/CD pipelines and automated workflows.</p>
+            </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-docker-plain"></i>
@@ -1034,6 +1214,7 @@
                 <h3>Docker</h3>
                 <p>Containerization, images, containers and Docker workflows.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-jenkins-line"></i>
@@ -1041,6 +1222,7 @@
                 <h3>Jenkins</h3>
                 <p>CI/CD pipelines and automated build and deployment workflows.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-terraform-plain"></i>
@@ -1048,13 +1230,15 @@
                 <h3>Terraform</h3>
                 <p>Infrastructure as Code and AWS resource provisioning.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-ansible-plain"></i>
                 </div>
                 <h3>Ansible</h3>
-                <p>Configuration management and multi-server automation.</p>
+                <p>Configuration management and automation fundamentals.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-prometheus-original"></i>
@@ -1062,6 +1246,7 @@
                 <h3>Prometheus</h3>
                 <p>Metrics collection and infrastructure monitoring.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-grafana-original"></i>
@@ -1069,58 +1254,80 @@
                 <h3>Grafana</h3>
                 <p>Monitoring dashboards and metrics visualization.</p>
             </div>
+
             <div class="skill-card reveal">
                 <div class="skill-icon">
                     <i class="devicon-kubernetes-plain"></i>
                 </div>
                 <h3>Kubernetes</h3>
-                <p>Learning container orchestration and cluster fundamentals.</p>
+                <p>Container orchestration and cluster fundamentals.</p>
             </div>
+
         </div>
     </section>
+
     <!-- PROFESSIONAL SKILLS -->
+
     <section id="professional">
+
         <h2 class="section-title reveal">Professional Skills</h2>
+
         <p class="professional-intro reveal">
             Building the communication, problem-solving and collaboration
             skills needed to work effectively in technology teams.
         </p>
+
         <div class="professional-container">
+
             <div class="professional-card reveal">
                 <div class="professional-icon">🧩</div>
                 <h3>Problem Solving</h3>
                 <p>Breaking down technical problems and working towards practical solutions.</p>
             </div>
+
             <div class="professional-card reveal">
                 <div class="professional-icon">📚</div>
                 <h3>Continuous Learning</h3>
                 <p>Consistently learning new tools, technologies and DevOps practices.</p>
             </div>
+
             <div class="professional-card reveal">
                 <div class="professional-icon">🤝</div>
                 <h3>Team Collaboration</h3>
                 <p>Working with others and sharing knowledge to achieve common goals.</p>
             </div>
+
             <div class="professional-card reveal">
                 <div class="professional-icon">💬</div>
                 <h3>Communication</h3>
                 <p>Developing clear communication and technical explanation skills.</p>
             </div>
+
             <div class="professional-card reveal">
                 <div class="professional-icon">⚡</div>
                 <h3>Adaptability</h3>
                 <p>Adapting to new tools, challenges and changing technical environments.</p>
             </div>
+
         </div>
     </section>
+
     <!-- PROJECTS -->
+
     <section id="projects">
+
         <h2 class="section-title reveal">My Projects</h2>
+
         <div class="projects-grid">
+
             <!-- PROJECT 1 -->
+
             <div class="project-card reveal">
+
                 <div class="project-icon">🚀</div>
+
                 <h3>End-to-End CI/CD Pipeline on AWS</h3>
+
                 <p>
                     Built a hands-on CI/CD project integrating GitHub,
                     Jenkins, Docker and Terraform to automate application
@@ -1129,60 +1336,85 @@
                     Application Load Balancer and Auto Scaling configuration
                     to support scalable application deployment.
                 </p>
+
                 <h4 class="project-label">Project Architecture</h4>
+
                 <div class="architecture">
+
                     <div class="architecture-title">
                         CI/CD AND AWS INFRASTRUCTURE FLOW
                     </div>
+
                     <div class="architecture-flow">
+
                         <div class="architecture-node">
                             GitHub
                             <small>Source Code</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             Jenkins
                             <small>CI/CD</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             Docker
                             <small>Container</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             Terraform
                             <small>IaC</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             AWS
                             <small>Infrastructure</small>
                         </div>
+
                     </div>
+
                     <div class="architecture-flow" style="margin-top:15px;">
+
                         <div class="architecture-node">
                             Application Load Balancer
                             <small>Traffic Distribution</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             Auto Scaling
                             <small>Capacity Management</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             EC2 Instances
                             <small>Application Servers</small>
                         </div>
+
                     </div>
+
                     <p class="architecture-note">
                         Project structure: GitHub → Jenkins → Docker →
                         Terraform → AWS VPC → Load Balancer → Auto Scaling
                         Group → EC2 Instances.
                     </p>
+
                 </div>
+
                 <h4 class="project-label">Technologies Used</h4>
+
                 <div class="tech-list">
                     <span>AWS</span>
                     <span>EC2</span>
@@ -1194,62 +1426,88 @@
                     <span>Jenkins</span>
                     <span>GitHub</span>
                 </div>
+
                 <a
                     href="https://github.com/dilshad0444/AWS-Jenkins_CICD_Pipeline"
                     class="github-btn"
                     target="_blank"
                     rel="noopener noreferrer">
-                    View GitHub Project ↗
+                    View GitHub Project ↗️
                 </a>
+
             </div>
+
             <!-- PROJECT 2 -->
+
             <div class="project-card reveal">
+
                 <div class="project-icon">📊</div>
+
                 <h3>AWS Infrastructure Monitoring with Prometheus & Grafana</h3>
+
                 <p>
                     Created a hands-on AWS monitoring environment using
                     Terraform and Linux EC2 instances. Configured Node
                     Exporter to expose system metrics, Prometheus to collect
                     metrics and Grafana to visualize monitoring information.
                 </p>
+
                 <h4 class="project-label">Project Architecture</h4>
+
                 <div class="architecture">
+
                     <div class="architecture-title">
                         MONITORING ARCHITECTURE FLOW
                     </div>
+
                     <div class="architecture-flow">
+
                         <div class="architecture-node">
                             Terraform
                             <small>Infrastructure</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             AWS EC2
                             <small>Linux Servers</small>
                         </div>
+
                     </div>
+
                     <div class="architecture-flow" style="margin-top:15px;">
+
                         <div class="architecture-node">
                             Node Exporter
                             <small>System Metrics</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             Prometheus
                             <small>Metrics Collection</small>
                         </div>
+
                         <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
                             Grafana
                             <small>Dashboards</small>
                         </div>
+
                     </div>
+
                     <p class="architecture-note">
                         Project structure: Terraform → AWS EC2 →
                         Node Exporter → Prometheus → Grafana Dashboard.
                     </p>
+
                 </div>
+
                 <h4 class="project-label">Technologies Used</h4>
+
                 <div class="tech-list">
                     <span>AWS EC2</span>
                     <span>Terraform</span>
@@ -1258,79 +1516,137 @@
                     <span>Node Exporter</span>
                     <span>Grafana</span>
                 </div>
+
                 <a
                     href="https://github.com/dilshad0444/Aws_EC2-server-monitoring-and-targeting-using-terraform"
                     class="github-btn"
                     target="_blank"
                     rel="noopener noreferrer">
-                    View GitHub Project ↗
+                    View GitHub Project ↗️
                 </a>
+
             </div>
-            <!-- PROJECT 3 -->
+
+            <!-- PROJECT 3: NEW GITLAB PROJECT -->
+
             <div class="project-card reveal">
-                <div class="project-icon">⚙️</div>
-                <h3>Multi-Server Automation with Ansible</h3>
+
+                <div class="project-icon">🔄</div>
+
+                <h3>GitLab CI/CD with Docker, Terraform & Kubernetes on AWS</h3>
+
                 <p>
-                    Practiced multi-server automation using three AWS EC2
-                    instances. Configured one Ansible controller node and
-                    two worker nodes to manage Linux servers and automate
-                    Docker installation and configuration tasks.
+                    Developed a hands-on DevOps project integrating
+                    GitLab CI/CD, Docker, Terraform and AWS.
+                    Used GitLab for source code management and pipeline
+                    execution, Docker for application containerization,
+                    and Terraform for Infrastructure as Code.
+                    The project also incorporates Kubernetes concepts
+                    for container orchestration and deployment.
                 </p>
+
                 <h4 class="project-label">Project Architecture</h4>
+
                 <div class="architecture">
+
                     <div class="architecture-title">
-                        ANSIBLE MULTI-SERVER STRUCTURE
+                        GITLAB CI/CD AND CLOUD DEPLOYMENT FLOW
                     </div>
+
                     <div class="architecture-flow">
+
                         <div class="architecture-node">
-                            Ansible
-                            <small>Controller Node</small>
+                            GitLab
+                            <small>Source Code</small>
                         </div>
+
+                        <span class="architecture-arrow">➜</span>
+
+                        <div class="architecture-node">
+                            GitLab CI/CD
+                            <small>Pipeline</small>
+                        </div>
+
+                        <span class="architecture-arrow">➜</span>
+
+                        <div class="architecture-node">
+                            Docker
+                            <small>Container Image</small>
+                        </div>
+
                     </div>
+
                     <div class="architecture-flow" style="margin-top:15px;">
-                        <span class="architecture-arrow">↙</span>
+
                         <div class="architecture-node">
-                            Worker 1
-                            <small>AWS EC2</small>
+                            Terraform
+                            <small>Infrastructure as Code</small>
                         </div>
-                        <span class="architecture-arrow">↔</span>
+
+                        <span class="architecture-arrow">➜</span>
+
                         <div class="architecture-node">
-                            Worker 2
-                            <small>AWS EC2</small>
+                            AWS
+                            <small>Cloud Infrastructure</small>
                         </div>
+
+                        <span class="architecture-arrow">➜</span>
+
+                        <div class="architecture-node">
+                            Kubernetes
+                            <small>Container Orchestration</small>
+                        </div>
+
                     </div>
+
                     <p class="architecture-note">
-                        Project structure: Ansible Controller →
-                        SSH Connections → Worker Node 1 and Worker Node 2 →
-                        Automated Configuration.
+                        Project structure: GitLab Repository →
+                        GitLab CI/CD Pipeline → Docker →
+                        Terraform → AWS Infrastructure →
+                        Kubernetes Container Orchestration.
                     </p>
+
                 </div>
+
                 <h4 class="project-label">Technologies Used</h4>
+
                 <div class="tech-list">
-                    <span>AWS EC2</span>
-                    <span>Ansible</span>
-                    <span>Linux</span>
+                    <span>GitLab</span>
+                    <span>GitLab CI/CD</span>
                     <span>Docker</span>
-                    <span>SSH</span>
+                    <span>AWS</span>
+                    <span>Terraform</span>
+                    <span>Kubernetes</span>
+                    <span>Linux</span>
+                    <span>Git</span>
                 </div>
+
                 <a
-                    href="https://github.com/dilshad0444"
+                    href="https://gitlab.com/steevedilu/gitlab-terraform-kubernetes"
                     class="github-btn"
                     target="_blank"
                     rel="noopener noreferrer">
-                    View GitHub Profile ↗
+                    View GitLab Project ↗️
                 </a>
+
             </div>
+
         </div>
     </section>
+
     <!-- DEVOPS WORKFLOW -->
+
     <section id="workflow">
+
         <h2 class="section-title reveal">DevOps Workflow</h2>
+
         <p class="workflow-intro reveal">
             Understanding how different DevOps tools work together
             throughout the software delivery and infrastructure lifecycle.
         </p>
+
         <div class="workflow-container">
+
             <div class="workflow-card reveal">
                 <span class="workflow-number">01</span>
                 <h3>Plan & Code</h3>
@@ -1338,8 +1654,10 @@
                 <div class="workflow-tools">
                     <span class="workflow-tool">Git</span>
                     <span class="workflow-tool">GitHub</span>
+                    <span class="workflow-tool">GitLab</span>
                 </div>
             </div>
+
             <div class="workflow-card reveal">
                 <span class="workflow-number">02</span>
                 <h3>Version Control</h3>
@@ -1347,16 +1665,20 @@
                 <div class="workflow-tools">
                     <span class="workflow-tool">Git</span>
                     <span class="workflow-tool">GitHub</span>
+                    <span class="workflow-tool">GitLab</span>
                 </div>
             </div>
+
             <div class="workflow-card reveal">
                 <span class="workflow-number">03</span>
                 <h3>Build & Integration</h3>
                 <p>Automate application build and CI/CD pipeline execution.</p>
                 <div class="workflow-tools">
                     <span class="workflow-tool">Jenkins</span>
+                    <span class="workflow-tool">GitLab CI/CD</span>
                 </div>
             </div>
+
             <div class="workflow-card reveal">
                 <span class="workflow-number">04</span>
                 <h3>Containerization</h3>
@@ -1365,6 +1687,7 @@
                     <span class="workflow-tool">Docker</span>
                 </div>
             </div>
+
             <div class="workflow-card reveal">
                 <span class="workflow-number">05</span>
                 <h3>Infrastructure Provisioning</h3>
@@ -1374,6 +1697,7 @@
                     <span class="workflow-tool">AWS</span>
                 </div>
             </div>
+
             <div class="workflow-card reveal">
                 <span class="workflow-number">06</span>
                 <h3>Configuration Management</h3>
@@ -1383,8 +1707,19 @@
                     <span class="workflow-tool">Linux</span>
                 </div>
             </div>
+
             <div class="workflow-card reveal">
                 <span class="workflow-number">07</span>
+                <h3>Container Orchestration</h3>
+                <p>Manage containerized applications and understand deployment and scaling.</p>
+                <div class="workflow-tools">
+                    <span class="workflow-tool">Kubernetes</span>
+                    <span class="workflow-tool">Docker</span>
+                </div>
+            </div>
+
+            <div class="workflow-card reveal">
+                <span class="workflow-number">08</span>
                 <h3>Monitoring & Visualization</h3>
                 <p>Collect infrastructure metrics and visualize system performance.</p>
                 <div class="workflow-tools">
@@ -1393,14 +1728,22 @@
                     <span class="workflow-tool">Grafana</span>
                 </div>
             </div>
+
         </div>
     </section>
+
     <!-- EDUCATION -->
+
     <section id="education">
+
         <h2 class="section-title reveal">Education & Certifications</h2>
+
         <div class="education-grid">
+
             <div class="education-card reveal">
+
                 <h3>Bachelor of Engineering</h3>
+
                 <p>
                     Electronics and Communication Engineering
                     <br><br>
@@ -1410,9 +1753,13 @@
                     <br>
                     CGPA: 7.6
                 </p>
+
             </div>
+
             <div class="education-card reveal">
+
                 <h3>Diploma</h3>
+
                 <p>
                     Automobile Engineering
                     <br><br>
@@ -1422,38 +1769,52 @@
                     <br>
                     Percentage: 83%
                 </p>
+
             </div>
+
             <div class="education-card reveal">
+
                 <h3>Course Completion Certificate</h3>
+
                 <p>
                     Cloud AWS and DevOps
                     <br><br>
                     Completed hands-on learning in cloud computing
                     and DevOps tools.
                 </p>
+
                 <a
                     href="assets/Cloud_AWS_Devops_Certificate.pdf"
                     class="certificate-link"
                     target="_blank">
-                    View Certificate ↗
+                    View Certificate ↗️
                 </a>
+
             </div>
+
         </div>
     </section>
+
     <!-- CONTACT -->
+
     <section id="contact">
+
         <h2 class="section-title reveal">Get In Touch</h2>
+
         <div class="contact-grid">
+
             <a href="mailto:steevedilu@gmail.com"
                class="contact-card reveal">
                 <h3>📧 Email</h3>
                 <p>steevedilu@gmail.com</p>
             </a>
+
             <a href="tel:+918056390528"
                class="contact-card reveal">
                 <h3>📱 Phone</h3>
                 <p>+91 8056390528</p>
             </a>
+
             <a
                 href="https://www.linkedin.com/in/dilshad-k-496816373"
                 target="_blank"
@@ -1462,6 +1823,7 @@
                 <h3>💼 LinkedIn</h3>
                 <p>Connect with me</p>
             </a>
+
             <a
                 href="https://github.com/dilshad0444"
                 target="_blank"
@@ -1470,62 +1832,92 @@
                 <h3>💻 GitHub</h3>
                 <p>Explore my repositories</p>
             </a>
+
         </div>
     </section>
+
     <!-- FOOTER -->
+
     <footer>
+
         <p>
-            © <span id="year"></span> Dilshad K.
+            ©️ <span id="year"></span> Dilshad K.
             All Rights Reserved.
         </p>
+
         <p style="margin-top:10px;">
             Aspiring Cloud & DevOps Engineer
         </p>
+
     </footer>
+
     <!-- BACK TO TOP -->
+
     <button id="backToTop" aria-label="Back to top">↑</button>
+
     <!-- JAVASCRIPT -->
+
     <script>
-        /* ================================
-           1. REDUCED MOTION SETTING
-        ================================= */
+
+        /* REDUCED MOTION */
+
         const prefersReducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         ).matches;
-        /* ================================
-           2. PARTICLE BACKGROUND
-        ================================= */
+
+        /* PARTICLE BACKGROUND */
+
         const canvas = document.getElementById("particles");
+
         if (canvas && !prefersReducedMotion) {
+
             const ctx = canvas.getContext("2d");
+
             let particles = [];
+
             function resizeCanvas() {
+
                 canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
+
                 particles = [];
+
                 const count = window.innerWidth < 600 ? 40 : 90;
+
                 for (let i = 0; i < count; i++) {
+
                     particles.push({
+
                         x: Math.random() * canvas.width,
                         y: Math.random() * canvas.height,
                         size: Math.random() * 2 + 1,
                         speedX: (Math.random() - 0.5) * 0.5,
                         speedY: (Math.random() - 0.5) * 0.5
+
                     });
+
                 }
             }
+
             function animateParticles() {
+
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+
                 particles.forEach((particle, index) => {
+
                     particle.x += particle.speedX;
                     particle.y += particle.speedY;
+
                     if (particle.x < 0 || particle.x > canvas.width) {
                         particle.speedX *= -1;
                     }
+
                     if (particle.y < 0 || particle.y > canvas.height) {
                         particle.speedY *= -1;
                     }
+
                     ctx.beginPath();
+
                     ctx.arc(
                         particle.x,
                         particle.y,
@@ -1533,171 +1925,272 @@
                         0,
                         Math.PI * 2
                     );
+
                     ctx.fillStyle = "#aebbd0";
                     ctx.fill();
+
                     for (let j = index + 1; j < particles.length; j++) {
+
                         const other = particles[j];
+
                         const dx = particle.x - other.x;
                         const dy = particle.y - other.y;
+
                         const distance = Math.sqrt(dx * dx + dy * dy);
+
                         if (distance < 130) {
+
                             ctx.beginPath();
+
                             ctx.moveTo(particle.x, particle.y);
                             ctx.lineTo(other.x, other.y);
+
                             ctx.strokeStyle =
                                 `rgba(180,195,220,${1 - distance / 130})`;
+
                             ctx.lineWidth = 0.5;
                             ctx.stroke();
+
                         }
                     }
                 });
+
                 requestAnimationFrame(animateParticles);
             }
+
             resizeCanvas();
             animateParticles();
+
             window.addEventListener("resize", resizeCanvas);
+
         }
-        /* ================================
-           3. TYPING ANIMATION
-        ================================= */
+
+        /* TYPING ANIMATION */
+
         const typingElement = document.getElementById("typing");
+
         const roles = [
             "AWS Cloud Engineer",
             "DevOps Engineer",
             "Infrastructure Automation",
             "Cloud Enthusiast"
         ];
+
         let roleIndex = 0;
         let charIndex = 0;
         let deleting = false;
+
         function typeEffect() {
+
             if (!typingElement || prefersReducedMotion) {
                 return;
             }
+
             const currentRole = roles[roleIndex];
+
             if (!deleting) {
+
                 typingElement.textContent =
                     currentRole.substring(0, charIndex + 1);
+
                 charIndex++;
+
                 if (charIndex === currentRole.length) {
+
                     deleting = true;
+
                     setTimeout(typeEffect, 1300);
+
                     return;
                 }
+
             } else {
+
                 typingElement.textContent =
                     currentRole.substring(0, charIndex - 1);
+
                 charIndex--;
+
                 if (charIndex === 0) {
+
                     deleting = false;
+
                     roleIndex = (roleIndex + 1) % roles.length;
+
                 }
             }
+
             setTimeout(typeEffect, deleting ? 55 : 100);
         }
+
         if (!prefersReducedMotion) {
             typeEffect();
         }
-        /* ================================
-           4. SCROLL REVEAL
-        ================================= */
+
+        /* SCROLL REVEAL */
+
         const revealElements = document.querySelectorAll(".reveal");
+
         if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+
             revealElements.forEach(element => {
                 element.classList.add("reveal-active");
             });
+
         } else {
+
             const revealObserver = new IntersectionObserver(
+
                 (entries, observer) => {
+
                     entries.forEach(entry => {
+
                         if (entry.isIntersecting) {
+
                             entry.target.classList.add("reveal-active");
+
                             observer.unobserve(entry.target);
+
                         }
                     });
+
                 },
+
                 {
                     threshold: 0.12
                 }
+
             );
+
             revealElements.forEach(element => {
                 revealObserver.observe(element);
             });
+
         }
-        /* ================================
-           5. FOOTER YEAR
-        ================================= */
+
+        /* FOOTER YEAR */
+
         document.getElementById("year").textContent =
             new Date().getFullYear();
-        /* ================================
-           6. BACK TO TOP
-        ================================= */
+
+        /* BACK TO TOP */
+
         const backToTop = document.getElementById("backToTop");
+
         window.addEventListener("scroll", function () {
+
             if (window.scrollY > 300) {
+
                 backToTop.style.display = "block";
+
             } else {
+
                 backToTop.style.display = "none";
+
             }
+
         });
+
         backToTop.addEventListener("click", function () {
+
             window.scrollTo({
+
                 top: 0,
+
                 behavior: prefersReducedMotion ? "auto" : "smooth"
+
             });
+
         });
-        /* ================================
-           7. PRELOADER
-        ================================= */
+
+        /* PRELOADER */
+
         window.addEventListener("load", function () {
+
             const preloader = document.getElementById("preloader");
+
             if (preloader) {
+
                 setTimeout(function () {
+
                     preloader.classList.add("hide-loader");
+
                     setTimeout(function () {
+
                         preloader.remove();
+
                     }, 650);
+
                 }, 1000);
+
             }
+
         });
-        /* ================================
-           8. MOBILE NAVIGATION
-        ================================= */
+
+        /* MOBILE NAVIGATION */
+
         const menuToggle = document.getElementById("menuToggle");
+
         const navLinks = document.getElementById("navLinks");
+
         menuToggle.addEventListener("click", function () {
+
             const isOpen = navLinks.classList.toggle("active");
+
             menuToggle.setAttribute("aria-expanded", isOpen);
+
             menuToggle.textContent = isOpen ? "✕" : "☰";
+
             menuToggle.setAttribute(
                 "aria-label",
                 isOpen ? "Close navigation menu" : "Open navigation menu"
             );
+
         });
-        /* Close menu after selecting a section */
+
+        /* CLOSE MENU AFTER SELECTING A SECTION */
+
         document.querySelectorAll(".nav-links a").forEach(link => {
+
             link.addEventListener("click", function () {
+
                 navLinks.classList.remove("active");
+
                 menuToggle.setAttribute("aria-expanded", "false");
+
                 menuToggle.textContent = "☰";
+
                 menuToggle.setAttribute(
                     "aria-label",
                     "Open navigation menu"
                 );
+
             });
+
         });
-        /* Close menu with Escape key */
+
+        /* CLOSE MENU WITH ESCAPE KEY */
+
         document.addEventListener("keydown", function (event) {
+
             if (event.key === "Escape") {
+
                 navLinks.classList.remove("active");
+
                 menuToggle.setAttribute("aria-expanded", "false");
+
                 menuToggle.textContent = "☰";
+
                 menuToggle.setAttribute(
                     "aria-label",
                     "Open navigation menu"
                 );
+
             }
+
         });
+
     </script>
+
 </body>
 </html>
